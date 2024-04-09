@@ -1,0 +1,315 @@
+1 Kirche. Landeskirche
+2 Mitarbeitende der Kirche
+3 Kirchengemeinde. Pfarrei. Zweckverband
+4 Gebäude und Einrichtungen
+6 Kirche und Schule. Kirchliche Unterweisung
+7 Vermögensverwaltung
+8 Kirchliche Zusammenschlüsse
+1 Kirche. Landeskirche\10 Bibel. Theologische. Bekenntnis
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat
+1 Kirche. Landeskirche\13 Kirchenvermögen. Haushalts- und Kassenwesen der Landeskirche
+1 Kirche. Landeskirche\14 Sprengel. Prälaten. Prälatin
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin
+1 Kirche. Landeskirche\16 Innerkirchliche Richtungen
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften
+1 Kirche. Landeskirche\18 Staat und Gesellschaft
+1 Kirche. Landeskirche\19 Statistik
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.0 Landeskirche. Allgemeines
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.1 Landesbischof - Landesbischöfin
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.3 Landessynode
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.4 Amtsblatt der Evang. Laki in Württemberg
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.5 Veranstaltungen der Landeskirche
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.6 Veröffentlichungen der Landeskirche
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.7 Rechtssammlung der Evangelischen Landeskirche in Württemberg
+1 Kirche. Landeskirche\11 Evang. Landeskirche in Württemberg\11.8 Die Evangelische Landeskirche in Württemberg als Körperschaft
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.0 OKR. Allgemeines
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.1 Kollegium
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.5 Bibliothek des OKR. Zentrale Kirchliche Bibliotheksstelle (ZKB)
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.6 Registratur und Archiv des OKR
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.7 Kanzleisachen
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.8 Immobilienwirtschaft u. Pfarrgutsverwaltung
+1 Kirche. Landeskirche\12 Evang. Oberkirchenrat\12.9 Landeskirchliche Bauberaterstellen
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.0 Kirchenbezirk. Kirchenkreis. Allgemeines
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.1 Dekan. Dekanin
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.2 Einrichtungen u. Mitarbeitende des KiBez o. Kirchenkreises
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.3 KiBezsynode. Kirchenkreissynode
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.4 KBA und andere Ausschüsse
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.5 Visitationen des KiBez oder Kirchenkreises
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.6 Ausbildungswesen im KiBez oder Kirchenkreis
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.7 Kämmerer
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.8 Pfarrerschaft des KiBez o. Kirchenkreises
+1 Kirche. Landeskirche\15 Kirchenbezirk. Kirchenkreis. Dekan. Dekanin\15.9 Veranstaltungen des KiBez o. Kirchenkreises
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.0 Andere christliche Kirchen. Allgemeines
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.1 Römisch-katholische Kirche
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.2 Religiöse und weltanschauliche Gruppen
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.3 Sekten
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.4 Israeliten
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.5 Nichtchristliche Gemeinschaften
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.6 Aufnahme u. Übertritt in die Landeskirche
+1 Kirche. Landeskirche\17 Christliche Kirchen und Gruppen. Nichtchristl. Religionsgemeinschaften\17.7 Austritt aus der Landeskirche
+1 Kirche. Landeskirche\19 Statistik\19.02_Äüßerungen_Kirchl_Lebens
+2 Mitarbeitende der Kirche\20 Allg. Verhältnisse der Mitarbeitenden der Kirche
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst
+2 Mitarbeitende der Kirche\22 Ausbildung zum Pfarrdienst. Unständiger Kirchendienst
+2 Mitarbeitende der Kirche\Kirchenpflege
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst\21.0 Allgemeine Grundlagen des Pfarrberufs
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst\21.1 Persönliche Verhältnisse der Pfarrer und Pfarrerinnen
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst\21.3 Besoldung im Pfarrdienst
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst\21.6 Fortbildung im Pfarrdienst
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst\21.7 Pastoralkollegien
+2 Mitarbeitende der Kirche\21 Mitarbeitende im Pfarrdienst\21.9 Pfarrstand
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde
+3 Kirchengemeinde. Pfarrei. Zweckverband\31 Pfarrstellen
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde
+3 Kirchengemeinde. Pfarrei. Zweckverband\34 Kirchliche Zweckverbände
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde\30.0 Kirchengemeinde. Allgemeines
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde\30.1 Errichtung und Bestand der Kirchengemeinde
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde\30.2 Umfang der Kirchengemeinde - Parochialeinteilung
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde\30.5 Ortsgeschichte
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde\30.8 Gemeindeglieder
+3 Kirchengemeinde. Pfarrei. Zweckverband\30 Kirchengemeinde\30.9 Kirchliches Meldewesen
+3 Kirchengemeinde. Pfarrei. Zweckverband\31 Pfarrstellen\31.0 Pfarrstellen. Allgemeines
+3 Kirchengemeinde. Pfarrei. Zweckverband\31 Pfarrstellen\31.1 Gemeindepfarrstellen. Errichtung
+3 Kirchengemeinde. Pfarrei. Zweckverband\31 Pfarrstellen\31.2 Gemeindepfarrstellen. Besetzung
+3 Kirchengemeinde. Pfarrei. Zweckverband\31 Pfarrstellen\31.3 Stellengehalt der Pfarrer u. Pfarrerinnen
+3 Kirchengemeinde. Pfarrei. Zweckverband\31 Pfarrstellen\31.9 Unständige Stellen
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.0 Pfarramt. Allgemeines
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.2 Pfarr-Registratur
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.4 Pfarrarchiv
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.5 Visitationen
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.8 Pfarrbibliothek
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse\Austritt
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse\Bestattung
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse\Eintritt
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse\Konfirmation
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse\Taufe
+3 Kirchengemeinde. Pfarrei. Zweckverband\32 Pfarramt\32.1 Amtshandlungsverzeichnisse\Trauung
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.0 KGR. Allgemeines
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.1 Wahlen zum KGR
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.2 Mitglieder des KGR
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.3 Gesamt-KGR
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.4 Filial-KGR
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.5 Ausschüsse des KGR
+3 Kirchengemeinde. Pfarrei. Zweckverband\33 Organe der Kirchengemeinde\33.6 Sitzungen des KGR
+4 Gebäude und Einrichtungen\40 Kirchliches Bauwesen. Allgemeines
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus
+4 Gebäude und Einrichtungen\42 Kirchengebäude
+4 Gebäude und Einrichtungen\44 Pfarrhaus
+4 Gebäude und Einrichtungen\45 Diakoniestation
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder
+4 Gebäude und Einrichtungen\47 Weitere Gebäude. Anmietungen
+4 Gebäude und Einrichtungen\48 Friedhofswesen
+4 Gebäude und Einrichtungen\49 Sonstige Einrichtungen (Ohne Gebäude)
+4 Gebäude und Einrichtungen\5 Kirchliches Leben
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.0 Gemeindezentrum. Allgemeines
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.1 Erstellung
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.3 Hausverwaltung
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.4 Instandhaltung und Betrieb
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.5 Nutzung
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.7 Steuer. Versicherung. Abgaben. Beiträge
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.8 Einliegerwohnungen
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.9 Weitere einzelne Teile u. Außenanlagen
+4 Gebäude und Einrichtungen\41 Gemeindezentrum - Gemeindehaus\41.5 Nutzung\Mietverträge ab 1.6.2015
+4 Gebäude und Einrichtungen\42 Kirchengebäude\42.0 Kirchengebäude. Allgemeines
+4 Gebäude und Einrichtungen\42 Kirchengebäude\42.1 Erstellung
+4 Gebäude und Einrichtungen\42 Kirchengebäude\42.4 Instandhaltung und Betrieb
+4 Gebäude und Einrichtungen\42 Kirchengebäude\42.5 Nutzung
+4 Gebäude und Einrichtungen\42 Kirchengebäude\42.7 Versicherungen. Abgaben. Beiträge
+4 Gebäude und Einrichtungen\42 Kirchengebäude\42.9 Weitere einzelne Teile u. Kirchplatz
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.0 Pfarrhaus. Allgemeines
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.1 Erstellung
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.4 Instandhaltung und Betrieb
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.5 Nutzung
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.7 Steuer. Versicherung. Abgaben. Beiträge (Hausgebühren)
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.8 Einliegerwohnungen
+4 Gebäude und Einrichtungen\44 Pfarrhaus\44.9 Einzelne Teile des Anwesens. Nebengebäude
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.0 Diakoniestation. Allgemeines
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.1 Erstellung der Station
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.2 Organisation und Personal
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.4 Instandhaltung und Betrieb des Gebäudes
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.5 Einrichtung und Ausstattung
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.6 Diakoniestation. HW- Hilfe. Nachb-hilfe. Patientenakten
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.7 Haushalts-, Kassen- und Rechnungswesen
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.8 Einliegerwohnungen
+4 Gebäude und Einrichtungen\45 Diakoniestation\45.9 Angemietete Räume für die Station
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.0 Allgemeines
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.1 Errichtung der KiTa
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.2 Erzieher - Erzieherin. Zweitkraft
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.3 Hausverwaltung
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.4 Instandhaltung und Betrieb des Gebäudes
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.5 Benützung u. Ausstattung
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.6 Besuch u. Tätigkeit
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.7 Finanzierung. Steuer. Versicherung
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.8 Einliegerwohnungen
+4 Gebäude und Einrichtungen\46 Tageseinrichtungen für Kinder\46.9 Angemietete Räume oder Gebäude
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen
+5 Kirchliches Leben\52 Opfer. Sammlungen
+5 Kirchliches Leben\53 Seelsorge
+5 Kirchliches Leben\54 Diakonie
+5 Kirchliches Leben\55 Gemeindearbeit
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit
+5 Kirchliches Leben\57 Diaspora-Arbeit
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.0 Sonntag. Fest- und Feiertag. Allgemeines
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.1 Ordnung des GD
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.2 Formen des GD
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.3 GD für besondere Gruppen
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.4 Kirchenmusik
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.5 Gesangbuch. Choralbuch. Gemeindegesang
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.6 Bibelstunde. Betstunde
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.7 GD für die Jugend
+5 Kirchliches Leben\50 Sonntag. Feiertag. Gottesdienst\50.8 Kinder-GD
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.0 Kirchliche Amtshandlungen. Allgemeines
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.1 Taufe
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.3 Beichte
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.4 Abendmahl
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.5 Aufgebot. Trauung
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.6 Beerdigung
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.7 Krankensegnung. Krankensalbung
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\Statistik
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.1 Taufe\Anmeldungen zur Taufe
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.1 Taufe\Anschreiben_Taufpfarramt
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Denksprüche
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Goldene Konfirmanden
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Kirchenpflege
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2009
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2010
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2011
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2012
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2013
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2014
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2015
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2016
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2017
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2018
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2019
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Konfirmation 2020
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\51.2 Konfirmation\Konfirmanden\Denksprüche\Denksprüche 2011
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\Statistik\Statistik
+5 Kirchliches Leben\51 Kirchliche Amtshandlungen\Statistik\Statistik\2022
+5 Kirchliches Leben\53 Seelsorge\53.0 Seelsorge. Allgemeines
+5 Kirchliches Leben\53 Seelsorge\53.1 Seelsorge an Studierenden und Akademikerninnen
+5 Kirchliches Leben\53 Seelsorge\53.2 Kirchliche Bauernarbeit. Kirche im ländlichen Raum
+5 Kirchliches Leben\53 Seelsorge\53.3 Betriebsseelsorge
+5 Kirchliches Leben\53 Seelsorge\53.4 Seelsorge an Polizei, BP und BW. KDV. Pazifismus
+5 Kirchliches Leben\53 Seelsorge\53.6 Seelsorge in Heimen
+5 Kirchliches Leben\53 Seelsorge\53.7 Seelsorge an Blinden, Gehörlosen und Körperbehinderten
+5 Kirchliches Leben\53 Seelsorge\53.8 Seelsorge an Strafgefangenen
+5 Kirchliches Leben\53 Seelsorge\53.9 Seelsorge an einzelnen Gruppen
+5 Kirchliches Leben\54 Diakonie\54.0 Diakonie. Allgemeines
+5 Kirchliches Leben\54 Diakonie\54.1 DWW und DW der EKD
+5 Kirchliches Leben\54 Diakonie\54.2 Fachverbände und Vereinigungen der Diakonie
+5 Kirchliches Leben\54 Diakonie\54.4 Gemeindediakonie
+5 Kirchliches Leben\54 Diakonie\54.6 Ausbildungs- und Fortbildungsstätten für Diakonie, Gemeindearbeit und Religionsunterricht
+5 Kirchliches Leben\54 Diakonie\54.9 Soziale Einrichtungen außerhalb der Württembergischen Landeskirche
+5 Kirchliches Leben\55 Gemeindearbeit\55.0 Gemeindearbeit. Allgemeines
+5 Kirchliches Leben\55 Gemeindearbeit\55.1 LDI
+5 Kirchliches Leben\55 Gemeindearbeit\55.2 Männerwerk der Evang. Laki in Württemberg
+5 Kirchliches Leben\55 Gemeindearbeit\55.3 EFW
+5 Kirchliches Leben\55 Gemeindearbeit\55.4 Landesjugendpfarramt
+5 Kirchliches Leben\55 Gemeindearbeit\55.7 EJW
+5 Kirchliches Leben\55 Gemeindearbeit\55.8 Arbeit an der Gesamtgemeinde
+5 Kirchliches Leben\55 Gemeindearbeit\55.9 Familienarbeit. Einzelne Gemeindekreise
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\EDV_Jahresliste_2022
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Jahresplan 2020
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2011
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2012
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2013
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2014
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2015
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2016
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2017
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2018
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2019
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2020
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2021
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2022
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2023
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2016\Abkündigungen 2016
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen 2018\Abkündigungen 2018
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2019\2019
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Abkündigungen\Abkündigungen\Abkündigungen_2022\Abk
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief\Gemeindebrief
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief\GF_N_2022
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief\GF_N_2022\GF_N_2022
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief\GF_N_2022\GF_N_2022\Artikel verwalten artikelstar 5-Dateien
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief\GF_N_2022\GF_N_2022\Freud_Leid
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Gemeindebrief\GF_N_2022\GF_N_2022\Weihnachten-Dateien
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten\Kirchliche Nachrichten
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten\Kirchliche Nachrichten\2014_GF_N
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten\Kirchliche Nachrichten\2015_GF_N
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten\Kirchliche Nachrichten\2016_GF_N
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten\Kirchliche Nachrichten\2017_GF_N
+5 Kirchliches Leben\56 Öffentlichkeitsarbeit\Kirchliche Nachrichten\Kirchliche Nachrichten\2019_GF_N
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.0 Mitarbeitende im kirchlichen Leben. Allgemeines. Diakonat
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.1 Kirchenmusiker
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.3 Gemeindediakonat
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.4 Mesner - Mesnerin
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.5 Mitarbeitende in der Jugendarbeit
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.6 Pfarramtssekretärin
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.7 Gemeindeleitende
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.8 Zivildienstleistende
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.9 Freiwillige (ehrenamtliche) kirchliche Mitarbeitende
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.7 Gemeindeleitende\Kirchenwahl_2019
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.7 Gemeindeleitende\Kirchenwahlen 2013
+5 Kirchliches Leben\59 Mitarbeitende im kirchlichen Leben\59.7 Gemeindeleitende\Kirchenwahlen 2013\Kirchenwahlen 2013
+6 Kirche und Schule. Kirchliche Unterweisung\60 Allgemeine Schulsachen
+6 Kirche und Schule. Kirchliche Unterweisung\61 Landeskirchliche Schulen
+6 Kirche und Schule. Kirchliche Unterweisung\62 RU
+6 Kirche und Schule. Kirchliche Unterweisung\63 RU an einzelnen Schulen
+6 Kirche und Schule. Kirchliche Unterweisung\64 Religionslehrkräfte
+6 Kirche und Schule. Kirchliche Unterweisung\65 Aufsicht des RU
+6 Kirche und Schule. Kirchliche Unterweisung\66 Ausbildung und Fortbildung der Religionslehrkräfte
+6 Kirche und Schule. Kirchliche Unterweisung\65 Aufsicht des RU\65.0 Aufsicht des RU. Allgemeines
+6 Kirche und Schule. Kirchliche Unterweisung\65 Aufsicht des RU\65.1 Schuldekanamt
+6 Kirche und Schule. Kirchliche Unterweisung\65 Aufsicht des RU\65.5 Visitation des RU
+7 Vermögensverwaltung\70 Allgemeines
+7 Vermögensverwaltung\71 Kirchliche Verwaltungsstellen
+7 Vermögensverwaltung\72 Kirchenpflege
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG
+7 Vermögensverwaltung\74 Ortskirchensteuer
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen
+7 Vermögensverwaltung\72 Kirchenpflege\72.0 Kirchenpflege. Allgemeines
+7 Vermögensverwaltung\72 Kirchenpflege\72.1 Kirchenpfleger - Kirchenpflegerin
+7 Vermögensverwaltung\72 Kirchenpflege\72.2 Mitarbeitende der Kirchenpflege
+7 Vermögensverwaltung\72 Kirchenpflege\72.4 Gebäude. Amtsräume
+7 Vermögensverwaltung\72 Kirchenpflege\72.5 Dienstbetrieb
+7 Vermögensverwaltung\72 Kirchenpflege\72.7 Amtskosten
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.0 Vermögen der KiBez u. KG. Allgemeines
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.2 Fundraising, Stiftungen. Nachlässe. Spenden
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.3 Geldanlage (Kapitalvermögen)
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.4 Bebaute Grundstücke (Mietwohngrundstücke)
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.5 Unbebaute Grundstücke (ohne Wald)
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.6 Wald
+7 Vermögensverwaltung\73 Vermögen der KiBez und KG\73.9 Sonstiges bewegliches Vermögen und Schulden sowie Bürgschaften
+7 Vermögensverwaltung\74 Ortskirchensteuer\74.0 Ortskirchensteuer. Allgemeines
+7 Vermögensverwaltung\74 Ortskirchensteuer\74.1 Ortskirchensteuer
+7 Vermögensverwaltung\74 Ortskirchensteuer\74.2 Kirchensteuerbedarfszuweisungen
+7 Vermögensverwaltung\74 Ortskirchensteuer\74.3 Kirchensteuersonderzuweisungen
+7 Vermögensverwaltung\74 Ortskirchensteuer\74.4 Kirchensteuerschlusszuweisung
+7 Vermögensverwaltung\74 Ortskirchensteuer\74.5 Ausgleichsstock
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.0 Haushalts-, Kassen- und Rechnungswesen
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.1 Haushaltswesen
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.3 Kassenwesen
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.4 Rücklagen
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.6 Rechnungswesen
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.7 Prüfung der örtlichen Vermögensverwaltung
+7 Vermögensverwaltung\77 Haushalts-, Kassen- und Rechnungswesen\77.9 Einzelne Rechnungen
+8 Kirchliche Zusammenschlüsse\80 Allgemeines
+8 Kirchliche Zusammenschlüsse\81 EKD
+8 Kirchliche Zusammenschlüsse\82 Kirchliche Zusammenschlüsse innerhalb der EKD
+8 Kirchliche Zusammenschlüsse\83 Freikirchen
+8 Kirchliche Zusammenschlüsse\84 Lutherischer Weltbund (LWB)
+8 Kirchliche Zusammenschlüsse\85 Weltmission
+8 Kirchliche Zusammenschlüsse\86 Kirchen in der Ökumene
+8 Kirchliche Zusammenschlüsse\87 Elektronische Datenverarbeitung

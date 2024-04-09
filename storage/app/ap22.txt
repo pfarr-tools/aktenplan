@@ -1,0 +1,504 @@
+1 Kirche. LK
+2 MA der Kirche
+3 KG. Pfarrei. ZV
+4 Geb. und Einr. der KB und KG
+5 Kirchl. Leben
+6 Kirche und Bildung
+7 Finanzangelegenheiten. Vermögen. HH
+8 Ö. Mission. Kirchl. Zusammenschlüsse
+9 ÖA und IM
+1 Kirche. LK\10 Bibel u. Bekenntnis. Theol. Fragen
+1 Kirche. LK\11 ELKW
+1 Kirche. LK\12 Ev. OKR
+1 Kirche. LK\14 Prälatursprengel. Prälatinnen u. Prälaten
+1 Kirche. LK\15 KB. KK. DekanIn
+1 Kirche. LK\16 Innerkirchliche Richtungen
+1 Kirche. LK\18 K und Gesellschaft. Politik
+1 Kirche. LK\10 Bibel u. Bekenntnis. Theol. Fragen\Bibel und Bekenntnis
+1 Kirche. LK\10 Bibel u. Bekenntnis. Theol. Fragen\Theologische Fragen
+1 Kirche. LK\11 ELKW\11.0 ELKW Allg
+1 Kirche. LK\11 ELKW\11.1 Landesbischof, Landesbischöfin
+1 Kirche. LK\11 ELKW\11.2 Landeskirchenausschuss
+1 Kirche. LK\11 ELKW\11.3 Landessynode
+1 Kirche. LK\11 ELKW\11.5 Kirchenrecht. Kirchenordnung
+1 Kirche. LK\11 ELKW\11.6 Mitgliedschaft i. d. LK
+1 Kirche. LK\11 ELKW\11.8 Geschichte der LK. Jubiläen
+1 Kirche. LK\11 ELKW\11.0 ELKW Allg\Landeskirche
+1 Kirche. LK\11 ELKW\11.1 Landesbischof, Landesbischöfin\Landesbischof
+1 Kirche. LK\11 ELKW\11.3 Landessynode\Landessynode
+1 Kirche. LK\11 ELKW\11.6 Mitgliedschaft i. d. LK\11.60 Mitgliedschaft i. d. LK Allg
+1 Kirche. LK\11 ELKW\11.6 Mitgliedschaft i. d. LK\11.61 Aufnahme in die LK. Kircheneintritt
+1 Kirche. LK\11 ELKW\11.6 Mitgliedschaft i. d. LK\11.65 Austritt aus der LK
+1 Kirche. LK\12 Ev. OKR\Ev. OKR
+1 Kirche. LK\14 Prälatursprengel. Prälatinnen u. Prälaten\Prälatur. Prälaten
+1 Kirche. LK\15 KB. KK. DekanIn\15.0 Allg
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse
+1 Kirche. LK\15 KB. KK. DekanIn\15.4 Bezirkskooperationen. ZV
+1 Kirche. LK\15 KB. KK. DekanIn\15.5 Visitationen des KB od. KK
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter
+1 Kirche. LK\15 KB. KK. DekanIn\15.8 Pfarrerschaft des KB od. KK
+1 Kirche. LK\15 KB. KK. DekanIn\15.9 Veranstaltungen des KB - KK
+1 Kirche. LK\15 KB. KK. DekanIn\15.0 Allg\15.01 Bildung und Einteilung der KB und KK
+1 Kirche. LK\15 KB. KK. DekanIn\15.0 Allg\15.03 KBO. Satzung
+1 Kirche. LK\15 KB. KK. DekanIn\15.0 Allg\15.03 KBO. Satzung\KBO. Satzung
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.10 Allg
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.12 Errichtg. u. Besetzg. d. Dekanatsstellen
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.14 Gebäude
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.17 Kanzleisachen
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.18 Dekanskv. Dekanskonf. DB
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.10 Allg\Jahresbericht DekanIn
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.10 Allg\Stellvertretung. Co-DekanInnen. GO
+1 Kirche. LK\15 KB. KK. DekanIn\15.1 DA. DekanIn\15.18 Dekanskv. Dekanskonf. DB\Dekanskv. Dekanskonf. DB
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.20 Allg
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.21 BZK
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.23 Psych. Ber.St
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.24 Diakon. BSt
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.28 KBkasse. BOSt
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.29 Weitere MA des KB
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.21 BZK\BZK
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.23 Psych. Ber.St\Psych. Ber.St
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.24 Diakon. BSt\Diakon. BSt
+1 Kirche. LK\15 KB. KK. DekanIn\15.2 Einr. und MA des KB - KK\15.28 KBkasse. BOSt\BezirksrechnerIn
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.30 Allg
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.31 Wahlen. Mitgl
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.32 Sitzungen. Protokolle
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.33 KBA
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.34 Diakon. Bezirksausschuss
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.37 HHP. HHP- und Umlagebeschluss
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.39 Weitere Ausschüsse
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.30 Allg\KBS. KKS
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.31 Wahlen. Mitgl\Wahlen und Mitgl
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.32 Sitzungen. Protokolle\Protokolle
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.33 KBA\KBA
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.34 Diakon. Bezirksausschuss\Diakon. Bezirksausschuss
+1 Kirche. LK\15 KB. KK. DekanIn\15.3 KBS. KKS. Ausschüsse\15.37 HHP. HHP- und Umlagebeschluss\Haushalt
+1 Kirche. LK\15 KB. KK. DekanIn\15.4 Bezirkskooperationen. ZV\Kreisbildungswerke
+1 Kirche. LK\15 KB. KK. DekanIn\15.4 Bezirkskooperationen. ZV\Kreisdiakonieverbände
+1 Kirche. LK\15 KB. KK. DekanIn\15.5 Visitationen des KB od. KK\Visitation des KB od. KK
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.70 Allg
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.71 Kämmerer
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.73 Diakoniepfr
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.79 Weitere Beauftragungen
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.70 Allg\Beauftragungen
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.71 Kämmerer\Kämmerer
+1 Kirche. LK\15 KB. KK. DekanIn\15.7 Bezirksämter\15.73 Diakoniepfr\Diakoniepfr
+1 Kirche. LK\15 KB. KK. DekanIn\15.8 Pfarrerschaft des KB od. KK\PfarrerInnen-DB
+1 Kirche. LK\15 KB. KK. DekanIn\15.8 Pfarrerschaft des KB od. KK\Pfarrkonvent. Diözesanverein
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.0 Allg
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.1 Staat. Gemeinwesen
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.2 Polit. und gesellsch. Gruppen und Akteure
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.4 Kirchl. Bauernarbeit. K im ländlichen Raum
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.5 Kirchl. Dienst i. d. Arbeitswelt. Betriebsseelsorge
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.6 Umweltarbeit. Ökologie. Bewahrung der Schöpfung
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.7 Gesundheit als gesellschaftliches Thema
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.9 Einzelne gesellsch. u. polit. Fragen u. Akteure
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.0 Allg\Kirche. Gesellschaft. Politik
+1 Kirche. LK\18 K und Gesellschaft. Politik\18.1 Staat. Gemeinwesen\Kommunalpolit. Fragen. Gemeinderat
+2 MA der Kirche\20 Allg. Verhältnisse der MA der K
+2 MA der Kirche\21 PfarrerInnen
+2 MA der Kirche\22 Ausbildung der PfarrerInnen
+2 MA der Kirche\24 Kirchl. BeamtInnen
+2 MA der Kirche\25 Kirchl. Angestellte
+2 MA der Kirche\26 Interessenvertretung. Chancengleichheit. Personalentwicklung
+2 MA der Kirche\27 Diakonat
+2 MA der Kirche\21 PfarrerInnen\21.0 Allg. Grundlagen des Pfarrberufs
+2 MA der Kirche\21 PfarrerInnen\21.1 Pfarramtliche Laufbahn
+2 MA der Kirche\21 PfarrerInnen\21.3 Besoldung der PfarrerInnen
+2 MA der Kirche\21 PfarrerInnen\21.6 Fortbildung im Pfarramt
+2 MA der Kirche\21 PfarrerInnen\21.7 Beratung für den Pfarrberuf
+2 MA der Kirche\21 PfarrerInnen\21.9 Pfarrstand
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.0 Allg
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.2 Universitäten. Hochschulen
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.3 Ev.Stift Tübingen
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.4 Theologiestudium
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.5 Theol. Dienstprüfungen. Kirchl. Zwischenprüfung
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.6 Unständiger Pfarrdienst. Vikariat
+2 MA der Kirche\22 Ausbildung der PfarrerInnen\22.7 Pfarrseminar
+2 MA der Kirche\26 Interessenvertretung. Chancengleichheit. Personalentwicklung\MAV
+3 KG. Pfarrei. ZV\30 KG
+3 KG. Pfarrei. ZV\31 Pfarrstellen
+3 KG. Pfarrei. ZV\32 Pfarramt
+3 KG. Pfarrei. ZV\33 KGR
+3 KG. Pfarrei. ZV\34 Gemeindekooperationen. ZV
+3 KG. Pfarrei. ZV\35 Gemeindearbeit
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben
+3 KG. Pfarrei. ZV\30 KG\30.0 KG. Allg
+3 KG. Pfarrei. ZV\30 KG\30.1 Errichtung und Bestand der KG
+3 KG. Pfarrei. ZV\30 KG\30.2 Umfang der KG. Parochialeinteilung
+3 KG. Pfarrei. ZV\30 KG\30.5 Ortsgeschichte. Ortskirchengeschichte
+3 KG. Pfarrei. ZV\30 KG\30.8 Gemeindeglieder
+3 KG. Pfarrei. ZV\30 KG\30.9 Kirchl. Meldewesen
+3 KG. Pfarrei. ZV\30 KG\30.0 KG. Allg\Kirchengemeinde
+3 KG. Pfarrei. ZV\30 KG\30.0 KG. Allg\SPI
+3 KG. Pfarrei. ZV\30 KG\30.8 Gemeindeglieder\Gemeindeglieder
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.1 Errichtung und Zusammenlegung von Gde.pfarrst
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.2 Besetzung von Gde.pfarrst
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.3 Stellengehalt der PfarrerInnen
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.8 Vertretungsdienste im KB
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.9 Bewegliche Pfarrstellen
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg\31.00 Pfarrstellen. Stellenplan
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg\31.01 Gde.pfarrst
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg\31.02 Gruppen- und Teampfarrämter
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg\31.03 Pfarrstellen mit bes. Dienstaufträgen
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg\31.04 Pfarrstellenstrukturplanung. Pfarrplan
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.0 Allg\31.01 Gde.pfarrst\Gde.pfarrst
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.2 Besetzung von Gde.pfarrst\Gde.pfarrst. Besetzung
+3 KG. Pfarrei. ZV\31 Pfarrstellen\31.8 Vertretungsdienste im KB\Vertretungsdienste
+3 KG. Pfarrei. ZV\32 Pfarramt\32.0 Pfarramt. Allg
+3 KG. Pfarrei. ZV\32 Pfarramt\32.1 AHV. Kirchenregister
+3 KG. Pfarrei. ZV\32 Pfarramt\32.5 Visitationen
+3 KG. Pfarrei. ZV\32 Pfarramt\32.6 Pfarrbüro. Gemeindebüro
+3 KG. Pfarrei. ZV\32 Pfarramt\32.0 Pfarramt. Allg\Pfarramt
+3 KG. Pfarrei. ZV\32 Pfarramt\32.1 AHV. Kirchenregister\AHV
+3 KG. Pfarrei. ZV\32 Pfarramt\32.5 Visitationen\Visitation
+3 KG. Pfarrei. ZV\32 Pfarramt\32.6 Pfarrbüro. Gemeindebüro\Pfarrbüro. Gemeindebüro
+3 KG. Pfarrei. ZV\33 KGR\33.0 KGR Allg
+3 KG. Pfarrei. ZV\33 KGR\33.1 Wahlen zum KGR
+3 KG. Pfarrei. ZV\33 KGR\33.2 Mitgl. des KGR
+3 KG. Pfarrei. ZV\33 KGR\33.3 GesamtKGR. TeilKGR. VerbundKGR
+3 KG. Pfarrei. ZV\33 KGR\33.5 Ausschüsse des KGR
+3 KG. Pfarrei. ZV\33 KGR\33.6 Sitzungen des KGR
+3 KG. Pfarrei. ZV\33 KGR\33.0 KGR Allg\Kirchengemeinderat
+3 KG. Pfarrei. ZV\33 KGR\33.1 Wahlen zum KGR\Wahlen
+3 KG. Pfarrei. ZV\33 KGR\33.6 Sitzungen des KGR\Sitzungen. Protokolle
+3 KG. Pfarrei. ZV\34 Gemeindekooperationen. ZV\34.0 Allg
+3 KG. Pfarrei. ZV\34 Gemeindekooperationen. ZV\34.2 Distrikte
+3 KG. Pfarrei. ZV\34 Gemeindekooperationen. ZV\34.6 Kirchl. Verwaltungszentren
+3 KG. Pfarrei. ZV\34 Gemeindekooperationen. ZV\34.9 Weitere Kooperationen und ZV
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.0 Gemeindearbeit. Allg
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.1 Gemeindeentwicklung. Arbeit an der Gesamtgemeinde
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.2 Veranstaltungen der KG. Jubiläen
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.4 Förderung des Glaubens. Miss. Dienste
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.9 Gemeindekreise und -gruppen
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.0 Gemeindearbeit. Allg\Gemeindearbeit
+3 KG. Pfarrei. ZV\35 Gemeindearbeit\35.2 Veranstaltungen der KG. Jubiläen\Veranstaltungen
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.0 MA im kirchlichen Leben Allg
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.1 KirchenmusikerIn
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.2 PrädikantInnen
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.3 HausverwalterIn. HausmeisterIn
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.4 MesnerIn
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.5 Diakone-DiakonInnen. JugendreferentInnen
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.6 GemeindesekretärIn. Assistenz der Gemeindeleitung (AGL)
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.7 KirchenpflegerIn
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.8 Freiwillige und Ehrenamtliche
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.9 Weitere MA im kirchl. Leben
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.0 MA im kirchlichen Leben Allg\MA Allg
+3 KG. Pfarrei. ZV\39 MA im kirchlichen Leben\39.0 MA im kirchlichen Leben Allg\MApflege
+4 Geb. und Einr. der KB und KG\40 Allg
+4 Geb. und Einr. der KB und KG\41 GZtr
+4 Geb. und Einr. der KB und KG\42 KGeb
+4 Geb. und Einr. der KB und KG\43 Ghs
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)
+4 Geb. und Einr. der KB und KG\47 Weitere Geb. Gemietete und vermietete Räume, Wohnungen, Häuser
+4 Geb. und Einr. der KB und KG\48 Friedhofswesen
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht
+4 Geb. und Einr. der KB und KG\40 Allg\40.1 Gesamtfragen zum Geb.bestand
+4 Geb. und Einr. der KB und KG\40 Allg\40.3 Energie
+4 Geb. und Einr. der KB und KG\40 Allg\40.5 Landeskirchl. Bauberatung
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht\40.01 Erstellung kirchl. Bauten
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht\40.02 Denkmalschutz
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht\40.03 Inventarisierung kirchl. Geb. u. kirchl. Kulturguts
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht\40.04 Schutzmaßnahmen an Bauten
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht\40.05 Baurecht
+4 Geb. und Einr. der KB und KG\40 Allg\40.0 Bauaufsicht\40.07 Versicherung kirchlicher Geb
+4 Geb. und Einr. der KB und KG\41 GZtr\41.0 GZtr. Allg
+4 Geb. und Einr. der KB und KG\41 GZtr\41.1 Erstellung des GZtr.s. Verkauf
+4 Geb. und Einr. der KB und KG\41 GZtr\41.4 Instandhaltung und Betrieb des GZtr.s
+4 Geb. und Einr. der KB und KG\41 GZtr\41.5 Nutzung des GZtr.s
+4 Geb. und Einr. der KB und KG\41 GZtr\41.7 Versicherung. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\41 GZtr\41.9 Einzelne Teile des GZtr.s. Außenanlagen
+4 Geb. und Einr. der KB und KG\41 GZtr\41.4 Instandhaltung und Betrieb des GZtr.s\Instandhaltung. Betrieb
+4 Geb. und Einr. der KB und KG\41 GZtr\41.5 Nutzung des GZtr.s\Nutzung
+4 Geb. und Einr. der KB und KG\41 GZtr\41.7 Versicherung. Abgaben. Beiträge\Versicherungen. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\41 GZtr\41.9 Einzelne Teile des GZtr.s. Außenanlagen\Orgel. Glocken
+4 Geb. und Einr. der KB und KG\42 KGeb\42.0 KGeb. Allg
+4 Geb. und Einr. der KB und KG\42 KGeb\42.1 Erstellung des KGeb
+4 Geb. und Einr. der KB und KG\42 KGeb\42.4 Instandhaltung und Betrieb des KGeb
+4 Geb. und Einr. der KB und KG\42 KGeb\42.5 Nutzung des KGeb
+4 Geb. und Einr. der KB und KG\42 KGeb\42.7 Versicherungen. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\42 KGeb\42.9 Einzelne Teile des KGeb. Kirchplatz-Kirchhof
+4 Geb. und Einr. der KB und KG\42 KGeb\42.4 Instandhaltung und Betrieb des KGeb\Instandhaltung. Betrieb
+4 Geb. und Einr. der KB und KG\42 KGeb\42.5 Nutzung des KGeb\Nutzung
+4 Geb. und Einr. der KB und KG\42 KGeb\42.7 Versicherungen. Abgaben. Beiträge\Versicherungen. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\42 KGeb\42.9 Einzelne Teile des KGeb. Kirchplatz-Kirchhof\Orgel. Glocken
+4 Geb. und Einr. der KB und KG\43 Ghs\43.0 Ghs. Allg
+4 Geb. und Einr. der KB und KG\43 Ghs\43.1 Erstellung des Ghs. Verkauf
+4 Geb. und Einr. der KB und KG\43 Ghs\43.4 Instandhaltung und Betrieb des Ghs
+4 Geb. und Einr. der KB und KG\43 Ghs\43.5 Nutzung des Ghs
+4 Geb. und Einr. der KB und KG\43 Ghs\43.7 Versicherungen. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\43 Ghs\43.9 Einzelne Teile des Ghs. Außenanlagen
+4 Geb. und Einr. der KB und KG\43 Ghs\43.4 Instandhaltung und Betrieb des Ghs\Instandhaltung. Betrieb
+4 Geb. und Einr. der KB und KG\43 Ghs\43.5 Nutzung des Ghs\Nutzung
+4 Geb. und Einr. der KB und KG\43 Ghs\43.7 Versicherungen. Abgaben. Beiträge\Versicherungen. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.0 Pfarrhaus Allg
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.1 Erstellung. Verkauf
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.4 Instandhaltung und Betrieb
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.5 Nutzung
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.7 Hausgebühren
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.9 Einzelne Teile des Anwesens. NebenGeb
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.0 Pfarrhaus Allg\Pfarrhaus
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.4 Instandhaltung und Betrieb\Instandhaltung. Betrieb
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.5 Nutzung\Nutzung
+4 Geb. und Einr. der KB und KG\44 Pfarrhaus\44.7 Hausgebühren\Steuer. Versicherung. Abgaben. Beiträge
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.0 Allgemeines
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.1 Erstellung und Gründung
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.2 Organisation. Personal
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.4 Geb. Bau. Instandhaltung. Betrieb
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.5 Einr. Ausstattung. Geb.teile
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.7 Haushalts-, Kassen- und Rechnungswesen
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.0 Allgemeines\45.01 Rechtsgrundlagen
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.0 Allgemeines\45.04 Steuerfragen. Gemeinnützigkeit
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.0 Allgemeines\45.07 Leistungsentgelte
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.0 Allgemeines\45.08 Krankenpflegeförderverein. Krankenpflegeverein
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.0 Allgemeines\45.09 Verbände und AG
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.2 Organisation. Personal\Diak.station Organisation. Personal
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.4 Geb. Bau. Instandhaltung. Betrieb\Diak.station Geb. Betrieb
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.60 Tätigkeit. Betreutenakten Allg
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.61 Pflegebereichseinteilung
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.62 Kranken- und Altenpflege
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.63 Hw. Versorgung
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.64 IAV Stelle (Information, Anlauf und Vermittlung)
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.65 Sonstige Dienste
+4 Geb. und Einr. der KB und KG\45 Diak.station. Hospizstation. HwH\45.6 Tätigkeit. Betreutenakten\45.69 Betreutenakten
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.1 Errichtung der TE
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.4 Instandhaltung und Betrieb des Geb
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.5 Tätigkt. Einr. u. Ausstattg
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.7 Finanzierung. Haushalt. Steuer. Versicherung
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.8 Zusammenarbeit. Vernetzung. Verbände
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg\46.01 Rechtsgrundlagen. Richtlinien. Verträge
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg\46.02 Förderrichtlinien
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg\46.04 KiGa-Fachberatung. Erfahrungsaustausch
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg\46.05 Ki-Ga-Beirat
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg\46.06 KiGa-Entwicklungsplanung
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.0 Allg\46.09 KiGa-Aufsicht
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.20 Erz. Päd. MA Allg
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.21 Kindergartenleitung
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.22 Anstellung
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.23 Besoldung
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.26 Ausbildung. Fortbildung
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.28 Ausbildungstätigkeit. PraktikantInnen
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.2 Erz. Päd. MA\46.29 Personalakten
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.5 Tätigkt. Einr. u. Ausstattg\46.50 Allg
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.5 Tätigkt. Einr. u. Ausstattg\46.51 Päd. Konzept
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.5 Tätigkt. Einr. u. Ausstattg\46.52 Feste. Sonstige Veranstaltungen
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.5 Tätigkt. Einr. u. Ausstattg\46.53 Tätigkt.sberichte. Dokumentation
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.5 Tätigkt. Einr. u. Ausstattg\46.55 Ausstattg
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.60 Besuch der TE. Organisation Allg
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.61 KiGa-Ordnung. Aufnahmevoraussetzungen
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.62 Öffnung der KiTa. Ferien
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.63 Kinder
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.64 Gesetzliche Unfallversicherung für KiGa-Kinder
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.65 Elternmitwirkg. Elternbeirat. KiGa-Verein
+4 Geb. und Einr. der KB und KG\46 TE f. Kinder (KiTa, KiGa, FZ)\46.6 Besuch der TE. Organisation\46.66 Mittagessen. Verpflegung
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD
+5 Kirchl. Leben\51 Amtshandlungen
+5 Kirchl. Leben\52 Kirchenmusik
+5 Kirchl. Leben\53 Seelsorge
+5 Kirchl. Leben\54 Diakonie
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG
+5 Kirchl. Leben\58 Werke und Dienste
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.0 Sonntag. Feiertag. GD. Allg
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.1 Ordnung des GD
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.2 Formen des GD
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.3 GD für bes. Gruppen. ZielgruppenGD
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.6 Bibelstunde. Betstunde
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.8 Kindergottesdienst. Kinderkirche
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.0 Sonntag. Feiertag. GD. Allg\Gottesdienst
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.0 Sonntag. Feiertag. GD. Allg\Sonntag. Feiertag
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.2 Formen des GD\Formen des Gottesdienstes
+5 Kirchl. Leben\50 Sonntag. Feiertag. GD\50.3 GD für bes. Gruppen. ZielgruppenGD\Gottesdienste für bes.Gruppen. Zielgruppengottesdienste
+5 Kirchl. Leben\51 Amtshandlungen\51.0 Allg
+5 Kirchl. Leben\51 Amtshandlungen\51.1 Taufe
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation
+5 Kirchl. Leben\51 Amtshandlungen\51.3 Beichte
+5 Kirchl. Leben\51 Amtshandlungen\51.4 Abendmahl
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung
+5 Kirchl. Leben\51 Amtshandlungen\51.6 Bestattung
+5 Kirchl. Leben\51 Amtshandlungen\51.9 Andere kirchliche Amtshandlungen
+5 Kirchl. Leben\51 Amtshandlungen\51.1 Taufe\Taufe
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.20 Konfirmation Allg
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.22 Konfirmation. Einzelfälle. Sonderfälle
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.26 Konfirmandenarbeit
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.29 Konfirmationsjubiläen
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.20 Konfirmation Allg\Konfirmation Allg
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.22 Konfirmation. Einzelfälle. Sonderfälle\Konfirmation Einzelfälle. Sonderfälle
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.26 Konfirmandenarbeit\Konfirmandenarbeit
+5 Kirchl. Leben\51 Amtshandlungen\51.2 Konfirmation\51.29 Konfirmationsjubiläen\Silberne, goldene, diamantene Konfirmation
+5 Kirchl. Leben\51 Amtshandlungen\51.3 Beichte\Beichte
+5 Kirchl. Leben\51 Amtshandlungen\51.4 Abendmahl\Abendmahl
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.50 Trauung Allg
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.51 Traugottesdienst. Trauagende
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.52 Einzelfälle. Sonderfälle
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.54 Konfessions- und religionsverbindende Paare
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.56 Segnung gleichgeschlechtlicher Paare
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.59 Ehejubiläum
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.50 Trauung Allg\Trauung Allg
+5 Kirchl. Leben\51 Amtshandlungen\51.5 Trauung\51.52 Einzelfälle. Sonderfälle\Trauung Einzelfälle. Sonderfälle
+5 Kirchl. Leben\51 Amtshandlungen\51.6 Bestattung\Bestattung
+5 Kirchl. Leben\52 Kirchenmusik\52.0 Kirchenmusik. Allg
+5 Kirchl. Leben\52 Kirchenmusik\52.1 Amt für Kirchenmusik
+5 Kirchl. Leben\52 Kirchenmusik\52.2 Kirchenmusikalische Ausbildung und Fortbildung
+5 Kirchl. Leben\52 Kirchenmusik\52.3 Hochschule für Kirchenmusik Tübingen
+5 Kirchl. Leben\52 Kirchenmusik\52.4 Verbände und Vereinigungen zur Kirchenmusik
+5 Kirchl. Leben\52 Kirchenmusik\52.5 Kirchenchor. Kinderchor. Jugendchor. Kantorei
+5 Kirchl. Leben\52 Kirchenmusik\52.6 Posaunenarbeit. Bläserarbeit
+5 Kirchl. Leben\52 Kirchenmusik\52.7 Veranst.en
+5 Kirchl. Leben\52 Kirchenmusik\52.8 Gesangbuch. Liederbücher
+5 Kirchl. Leben\52 Kirchenmusik\52.0 Kirchenmusik. Allg\Kirchenmusik
+5 Kirchl. Leben\52 Kirchenmusik\52.7 Veranst.en\Kirchenmusikal. Veranst.en. Kirchenmusik i. d. Gemeinde
+5 Kirchl. Leben\52 Kirchenmusik\52.8 Gesangbuch. Liederbücher\52.8_Lieder-App
+5 Kirchl. Leben\53 Seelsorge\53.0 Seelsorge Allg
+5 Kirchl. Leben\53 Seelsorge\53.1 Hochschulseelsorge
+5 Kirchl. Leben\53 Seelsorge\53.4 Notfallseelsorge. Polizeiseelsorge. Militärseelsorge. Friedensarbeit
+5 Kirchl. Leben\53 Seelsorge\53.5 Seelsorge an Behinderten, Kranken und Sterbenden
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen
+5 Kirchl. Leben\53 Seelsorge\53.7 Seelsorge an MigrantInnen, Asylsuchenden und Flüchtlingen
+5 Kirchl. Leben\53 Seelsorge\53.8 Gefängnisseelsorge
+5 Kirchl. Leben\53 Seelsorge\53.9 Seelsorge an bes. Gruppen und in bes. Lebenssituationen
+5 Kirchl. Leben\53 Seelsorge\53.0 Seelsorge Allg\Seelsorge
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.60 Seelsorge in verschiedenen Lebensphasen Allg
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.61 Seelsorge an jungen Menschen
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.65 Seelsorge an Familien
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.66 Seelsorge an Erwachsenen
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.68 Seelsorge an alten Menschen
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.61 Seelsorge an jungen Menschen\Seelsorge an jungen Menschen
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.65 Seelsorge an Familien\Seelsorge an Familien
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.66 Seelsorge an Erwachsenen\Seelsorge an Erwachsenen
+5 Kirchl. Leben\53 Seelsorge\53.6 Seelsorge in verschiedenen Lebensphasen\53.68 Seelsorge an alten Menschen\Seelsorge an alten Menschen
+5 Kirchl. Leben\54 Diakonie\54.0 Diakonie. Allg
+5 Kirchl. Leben\54 Diakonie\54.1 Diakonische Werke
+5 Kirchl. Leben\54 Diakonie\54.2 Fachverbände, Einr. und Vereinigungen der Diakonie
+5 Kirchl. Leben\54 Diakonie\54.4 Gemeindediakonie
+5 Kirchl. Leben\54 Diakonie\54.5 Fürsorge. Hilfsstellen
+5 Kirchl. Leben\54 Diakonie\54.6 Ausbildung und Fortbildung für Diakonie, Gemeindearbeit und RU
+5 Kirchl. Leben\54 Diakonie\54.7 Ev. Hochschule Ludwigsburg
+5 Kirchl. Leben\54 Diakonie\54.9 Soziale Einr.en außerhalb der Württ. Landeskirche
+5 Kirchl. Leben\54 Diakonie\54.0 Diakonie. Allg\Diakonie
+5 Kirchl. Leben\54 Diakonie\54.4 Gemeindediakonie\Gemeindediakonie
+5 Kirchl. Leben\54 Diakonie\54.5 Fürsorge. Hilfsstellen\Fürsorge
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.0 Allg
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.1 Arbeit mit Kindern
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.2 Arbeit mit Jugendlichen
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.3 Frauenarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.4 Männerarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.5 Familienarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.7 Erwachsenenbildung
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.8 Altenarbeit. Seniorenarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.9 Weitere Zielgruppen
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.0 Allg\Zielgruppenarbeit Allg
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.1 Arbeit mit Kindern\Arbeit mit Kindern
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.2 Arbeit mit Jugendlichen\Arbeit mit Jugendlichen
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.3 Frauenarbeit\Frauenarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.4 Männerarbeit\Männerarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.5 Familienarbeit\Familienarbeit
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.7 Erwachsenenbildung\Arbeit mit Erwachsenen. Erwachsenenbildung
+5 Kirchl. Leben\55 Zielgruppenarbeit in den KG\55.8 Altenarbeit. Seniorenarbeit\Altenarbeit. Seniorenarbeit
+5 Kirchl. Leben\58 Werke und Dienste\58.0 Werke und Dienste Allg
+5 Kirchl. Leben\58 Werke und Dienste\58.1 Werke und Dienste Jugendarbeit
+5 Kirchl. Leben\58 Werke und Dienste\58.2 Werke und Dienste Erwachsene
+5 Kirchl. Leben\58 Werke und Dienste\58.3 Werke und Dienste Frauenarbeit
+5 Kirchl. Leben\58 Werke und Dienste\58.4 Werke und Dienste Männerarbeit
+5 Kirchl. Leben\58 Werke und Dienste\58.5 Werke und Dienste der Seniorenarbeit
+6 Kirche und Bildung\60 Allg. Schulsachen
+6 Kirche und Bildung\61 Ev. Schulen
+6 Kirche und Bildung\62 RU
+6 Kirche und Bildung\64 ReligionslehrerInnen
+6 Kirche und Bildung\65 Aufsicht des RU. SchuldekanIn
+6 Kirche und Bildung\66 Ausbildung und Fortbildung der ReligionslehrerInnen
+6 Kirche und Bildung\68 Kirchliche Bildungsarbeit. Vereine und Verbände
+6 Kirche und Bildung\60 Allg. Schulsachen\60.0 Kirche und Schule
+6 Kirche und Bildung\60 Allg. Schulsachen\60.2 Schulsachen. Pädagogische u. organisator. Angelegenheiten
+6 Kirche und Bildung\60 Allg. Schulsachen\60.3 Staatliches Schulwesen
+6 Kirche und Bildung\60 Allg. Schulsachen\60.5 Landeskirchliche Schülerarbeit (im EJW)
+6 Kirche und Bildung\60 Allg. Schulsachen\60.6 Kirchliche Arbeit an Schulen und mit SchülerInnen
+6 Kirche und Bildung\60 Allg. Schulsachen\60.0 Kirche und Schule\Kirche und Schule
+6 Kirche und Bildung\62 RU\62.0 RU. Allg
+6 Kirche und Bildung\62 RU\62.3 Vergütung für die Erteilung von RU
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen
+6 Kirche und Bildung\62 RU\62.0 RU. Allg\Religionsunterricht
+6 Kirche und Bildung\62 RU\62.0 RU. Allg\Schulgottesdienst, Schülergottesdienst
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen\62.53 RU an Grund-, Haupt- und Werkrealschulen
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen\62.54 RU an Privatschulen
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen\62.55 RU an Realschulen und Gemeinschaftsschulen
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen\62.56 RU an Gymnasien und Gemeinschaftsschulen mit Oberstufe
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen\62.57 RU an Sonderpäd. Bildungs- und Beratungszentren
+6 Kirche und Bildung\62 RU\62.5 RU an den einzelnen Schulen\62.58 RU an Beruflichen Schulen
+6 Kirche und Bildung\64 ReligionslehrerInnen\64.0 Allg
+6 Kirche und Bildung\64 ReligionslehrerInnen\64.1 Pfarrstellen für RU
+6 Kirche und Bildung\64 ReligionslehrerInnen\64.2 NebenlehrerInnen. VertretungslehrerInnen
+6 Kirche und Bildung\64 ReligionslehrerInnen\64.4 ReligionspädagogInnen
+6 Kirche und Bildung\64 ReligionslehrerInnen\64.6 Staatliche Stellen für ReligionslehrerInnen
+6 Kirche und Bildung\64 ReligionslehrerInnen\64.0 Allg\64.01 Bevollmächtigungen. Vocatio
+6 Kirche und Bildung\65 Aufsicht des RU. SchuldekanIn\65.0 Allg
+6 Kirche und Bildung\65 Aufsicht des RU. SchuldekanIn\65.1 SchuldekanIn
+6 Kirche und Bildung\65 Aufsicht des RU. SchuldekanIn\65.2 MA im Schuldekanat
+6 Kirche und Bildung\65 Aufsicht des RU. SchuldekanIn\65.5 Visitation des RU
+6 Kirche und Bildung\65 Aufsicht des RU. SchuldekanIn\65.1 SchuldekanIn\Rundschreiben SchuldekanIn
+7 Finanzangelegenheiten. Vermögen. HH\70 Allg. Finanz- und Vermögensangelegenheiten
+7 Finanzangelegenheiten. Vermögen. HH\71 Steuer. Kirchensteuer
+7 Finanzangelegenheiten. Vermögen. HH\72 Kirchl. Vermögen
+7 Finanzangelegenheiten. Vermögen. HH\73 Stiftungen. Unternehmen der LK. Beteiligungen
+7 Finanzangelegenheiten. Vermögen. HH\75 Kirchl. Haushaltswesen. Haushalt der LK
+7 Finanzangelegenheiten. Vermögen. HH\76 Geldanlagen. Vermögensverwaltung
+7 Finanzangelegenheiten. Vermögen. HH\77 Kassen- und Rechnungswesen. Finanz- und Lohnbuchhaltung
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG
+7 Finanzangelegenheiten. Vermögen. HH\70 Allg. Finanz- und Vermögensangelegenheiten\Finanzen. Vermögensangelegenheiten Allg
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.0 Allg
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.1 Kirchl. VwSt. Evangelische Regionalverwaltungen (ERV)
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.2 Kirchenpflege
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.3 Ausgleichsstock
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.4 Vermögen der KG
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.7 HKR der KG u. KB
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.0 Allg\HH  und Finanzen von KB und KG Allg
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.1 Kirchl. VwSt. Evangelische Regionalverwaltungen (ERV)\78.10 Allg
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.1 Kirchl. VwSt. Evangelische Regionalverwaltungen (ERV)\78.12 Personal. Stellen
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.1 Kirchl. VwSt. Evangelische Regionalverwaltungen (ERV)\78.14 Geb. Amtsräume
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.1 Kirchl. VwSt. Evangelische Regionalverwaltungen (ERV)\78.15 Dienstbetrieb
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.1 Kirchl. VwSt. Evangelische Regionalverwaltungen (ERV)\78.17 Finanzen und HH
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.4 Vermögen der KG\Spenden
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.4 Vermögen der KG\Vermögen der KG
+7 Finanzangelegenheiten. Vermögen. HH\78 HH und Finanzen von KB und KG\78.7 HKR der KG u. KB\HKR der KG u. KB
+8 Ö. Mission. Kirchl. Zusammenschlüsse\80 Ö. Mission. Kirchl. Zusammenschlüsse Allg
+8 Ö. Mission. Kirchl. Zusammenschlüsse\81 Ev. Kirche in Deutschland (EKD)
+8 Ö. Mission. Kirchl. Zusammenschlüsse\82 Kirchl. Zusammenschlüsse innerhalb der EKD
+8 Ö. Mission. Kirchl. Zusammenschlüsse\83 Verhältnis zu and. christl. K und rel. Gemeinschaften
+8 Ö. Mission. Kirchl. Zusammenschlüsse\84 Ö vor Ort. Ö i. d. LK. Ökumenische Begegnungen
+8 Ö. Mission. Kirchl. Zusammenschlüsse\85 Weltweite Mission und Entwicklung
+8 Ö. Mission. Kirchl. Zusammenschlüsse\86 Ökumenische Zusammenschlüsse
+8 Ö. Mission. Kirchl. Zusammenschlüsse\80 Ö. Mission. Kirchl. Zusammenschlüsse Allg\Ö. Mission. Kirchliche Zusammenschlüsse Allg
+8 Ö. Mission. Kirchl. Zusammenschlüsse\83 Verhältnis zu and. christl. K und rel. Gemeinschaften\Islam
+8 Ö. Mission. Kirchl. Zusammenschlüsse\83 Verhältnis zu and. christl. K und rel. Gemeinschaften\Röm.-kath. Kirche
+8 Ö. Mission. Kirchl. Zusammenschlüsse\84 Ö vor Ort. Ö i. d. LK. Ökumenische Begegnungen\Ö vor Ort. ACK
+9 ÖA und IM\91 ÖA
+9 ÖA und IM\92 Informationstechnologie. Datenverarbeitung
+9 ÖA und IM\93 Inform.- u. Dok.management. Archiv. Bibl. Schriftgutverwaltg
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement
+9 ÖA und IM\91 ÖA\91.1 ÖA der LK
+9 ÖA und IM\91 ÖA\91.2 Presse. Verlage. Buchwesen. Publikationen
+9 ÖA und IM\91 ÖA\91.3 Rundfunk und Fernsehen
+9 ÖA und IM\91 ÖA\91.5 Internet. Neue Medien
+9 ÖA und IM\91 ÖA\91.6 Kulturarbeit
+9 ÖA und IM\91 ÖA\91.8 ÖA der KB und Gemeinden
+9 ÖA und IM\91 ÖA\91.9 Kirchl. Veranstaltungen
+9 ÖA und IM\91 ÖA\91.8 ÖA der KB und Gemeinden\ÖA der KB und Gemeinden
+9 ÖA und IM\92 Informationstechnologie. Datenverarbeitung\Informationstechnologie. Datenverarbeitung
+9 ÖA und IM\92 Informationstechnologie. Datenverarbeitung\Technik Stephanskirche
+9 ÖA und IM\93 Inform.- u. Dok.management. Archiv. Bibl. Schriftgutverwaltg\Informations- u. Dok.management. Archiv. Bibl. Schriftgutverwaltung
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Auftragsverarbeitungsvertrag (AVV)
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Berichtswesen
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Einwilligungen
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Grundlagen und Übersichten
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Informationspflichten
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Interne Dokumentation
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Konzepte, Richtlinien und Vereinbarungen
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Umsetzung Datenschutz
+9 ÖA und IM\96 Datenschutz. Informationssicherheit. Notfallmanagement\Verpflichtungen Datengeheimnis
