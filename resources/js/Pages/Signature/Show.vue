@@ -211,7 +211,7 @@ export default {
                             Die Aktenplansuche ist ein Angebot der <a href="https://pfarr.tools">pfarr.tools</a>. Sie
                             steht unter der <a href="https://www.gnu.org/licenses/gpl-3.0.de.html">GPL 3.0-Lizenz</a>.
                             Der Quellcode dazu steht
-                            <a href="https://www.codeberg.org/pfarr.tools/karte/">auf Codeberg</a> zur Verfügung.
+                            <a href="https://www.codeberg.org/pfarr.tools/aktenplan/">auf Codeberg</a> zur Verfügung.
                         </p>
                     </div>
                 </div>
