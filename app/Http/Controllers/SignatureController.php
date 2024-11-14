@@ -35,6 +35,7 @@ use App\Models\Signature;
 use App\Outputs\OutputFactory;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Sign;
 
 class SignatureController extends Controller
 {
@@ -101,15 +102,15 @@ class SignatureController extends Controller
     public function query($query)
     {
         if (is_numeric($query)) {
-            return response()->json(Signature::with(['oldSignatures', 'keywords'])
+            return response()->json(SignatureResource::collection(Signature::with(['oldSignatures', 'keywords'])
                 ->where('sign', 'like', "{$query}%")
                 ->orWhereHas('oldSignatures', function ($q) use ($query) {
                     $q->where('sign', 'like', "{$query}%");
                 })
-                ->get());
+                ->get()));
         }
 
-        return response()->json(Signature::with(['oldSignatures', 'keywords'])
+        return response()->json(SignatureResource::collection(Signature::with(['oldSignatures', 'keywords'])
             ->where('title', 'like', "%{$query}%")
             ->orWhereHas('keywords', function ($q) use ($query) {
                 $q->where('title', 'like', "%{$query}%");
@@ -117,7 +118,7 @@ class SignatureController extends Controller
             ->orWhereHas('oldSignatures', function ($q) use ($query) {
                 $q->where('title', 'like', "%{$query}%");
             })
-            ->get());
+            ->get()));
     }
 
     public function label(Request $request, Signature $signature, $key, $col, $row, $label, $extension)
