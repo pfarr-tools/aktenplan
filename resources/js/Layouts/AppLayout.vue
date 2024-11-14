@@ -83,15 +83,6 @@ const toggleSubscription = () => {
                         </a></li>
                         <li v-if="page.props.auth.user" class="nav-item mx-0 mx-lg-1"><a
                             class="nav-link py-3 px-0 px-lg-3 rounded my-2 me-2"
-                            :title="subscribed ? 'Nicht mehr abonnieren' : 'Benachrichtigungen abonnieren'"
-                            href="#" @click="toggleSubscription" :key="subscribed+'_'+subscriptionUpdating">
-                            <span v-if="subscriptionUpdating" class="me-1 fa fa-spin fa-spinner"></span>
-                            <span v-else class="me-1 fa"
-                                  :class="{'fa-bell': (subscribed), 'fa-bell-slash': (!subscribed)}"></span>
-                            <span class="d-none d-md-inline">Abo</span>
-                        </a></li>
-                        <li v-if="page.props.auth.user" class="nav-item mx-0 mx-lg-1"><a
-                            class="nav-link py-3 px-0 px-lg-3 rounded my-2 me-2"
                             href="#" title="Abmelden" @click="logout">
                             <span class="fa fa-right-from-bracket"></span> <span
                             class="d-none d-md-inline">Abmelden</span>
