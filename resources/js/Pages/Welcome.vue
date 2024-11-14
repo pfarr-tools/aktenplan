@@ -151,7 +151,7 @@ export default {
         </footer>
         <!-- Copyright Section-->
         <div class="copyright py-4 text-center text-white">
-            <div class="container"><small>Copyright &copy; Christoph Fischer 2023</small></div>
+            <div class="container"><small>Copyright &copy; Christoph Fischer 2024</small></div>
         </div>
 
 

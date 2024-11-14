@@ -29,4 +29,3 @@
 use App\Console\Commands\ImportSignatures;
 use Illuminate\Support\Facades\Schedule;
 
-Schedule::command(ImportSignatures::class)->daily();
