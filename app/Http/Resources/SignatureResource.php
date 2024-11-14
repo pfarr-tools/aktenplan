@@ -25,7 +25,7 @@ class SignatureResource extends JsonResource
             'color' => $this->color,
             'parent' => new SignatureResource($this->parent),
             'keywords' => KeywordResource::collection($this->keywords),
-            'oldSignatures' => OldSignatureResource::collection($this->oldSignatures),
+            'old_signatures' => OldSignatureResource::collection($this->oldSignatures),
         ];
 
         if ($this->children) {
