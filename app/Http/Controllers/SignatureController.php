@@ -30,6 +30,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSignatureRequest;
 use App\Http\Requests\UpdateSignatureRequest;
+use App\Http\Resources\SignatureResource;
 use App\Models\Signature;
 use App\Outputs\OutputFactory;
 use Illuminate\Http\Request;
@@ -125,5 +126,11 @@ class SignatureController extends Controller
         $label = $outputClass->render($request, $signature, $key, $col, $row, $label, $extension);
 
         return response()->download($label, basename($label));
+    }
+
+    public function showApi(Signature $signature)
+    {
+        $signature->load(['keywords', 'oldSignatures']);
+        return response()->json((new SignatureResource($signature))->setChildren(true));
     }
 }

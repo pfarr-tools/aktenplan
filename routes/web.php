@@ -42,6 +42,7 @@ Route::get('/label/{signature:sign}_{key}_{col}_{row}_{label}.{extension}', [Sig
 
 Route::name('api.')->prefix('api')->group(function() {
     Route::get('/query/{query}', [SignatureController::class, 'query'])->name('query');
+    Route::get('/az/{signature:sign}', [SignatureController::class, 'showApi'])->name('signature.show');
 });
 
 require __DIR__.'/auth.php';
