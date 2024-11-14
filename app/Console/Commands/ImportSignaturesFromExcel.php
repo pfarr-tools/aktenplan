@@ -31,9 +31,10 @@ namespace App\Console\Commands;
 use App\Models\Keyword;
 use App\Models\OldSignature;
 use App\Models\Signature;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
@@ -89,11 +90,26 @@ class ImportSignaturesFromExcel extends Command
         return $this->folders[$sign];
     }
 
+    function humanReadableFileSize($filePath)
+    {
+        $bytes = File::size($filePath); // Get file size in bytes
+        $units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB']; // Units for conversion
+
+        // Calculate the unit based on the size
+        $power = $bytes > 0 ? floor(log($bytes, 1024)) : 0;
+
+        // Convert the size to a human-readable format
+        $size = number_format($bytes / pow(1024, $power), 2) . ' ' . $units[$power];
+
+        return $size;
+    }
+
     /**
      * Execute the console command.
      */
     public function handle()
     {
+        $start = Carbon::now();
         $this->folders = $this->getFolderList(storage_path('app/ap22.txt'));
 
         if (!file_exists(base_path(static::AP_SOURCE))) {
@@ -101,9 +117,13 @@ class ImportSignaturesFromExcel extends Command
             return;
         }
 
+        $size = $this->humanReadableFileSize(base_path(static::AP_SOURCE));
+        $this->info('Importing data from '.static::AP_SOURCE.' ('.$size.', this may take a while)...');
+
         $signatures = [];
 
         $reader = IOFactory::load(base_path(static::AP_SOURCE));
+        $this->line('Read '.$size.' in '.abs(Carbon::now()->diffInSeconds($start)).' seconds.');
 
         // Step 1: Read new signatures
         $sheet = $reader->getSheetByName('Apl_Gemeinde');
@@ -133,7 +153,6 @@ class ImportSignaturesFromExcel extends Command
             if ($sheet->getCell('A'.$row)->getValue() != '') {
 
                 $sign = str_replace('°', '', $sheet->getCell('C' . $row)->getValue());
-
                 if (isset($signatures[$sign])) {
                     $oldSign = str_replace('°', '', $sheet->getCell('A' . $row)->getValue());
                     if ($oldSign != $sign) {
@@ -154,26 +173,54 @@ class ImportSignaturesFromExcel extends Command
         $this->line(OldSignature::count().' old signatures imported');
         $this->output->newLine(2);
 
-        // Step 3: Read keywords
+
+        // Step 3: Build translation table
+        $sheet = $reader->getSheetByName('APl_alt inkl. Auswertung');
+        $maxRow = $sheet->getHighestRow('A');
+        $newSign = [];
+
+        $this->withProgressBar(range(3, $maxRow), function($row) use ($sheet, &$newSign) {
+            if (($sheet->getCell('A'.$row)->getValue() != '') && ($sheet->getCell('D'.$row)->getValue() != '')) {
+                $oldSign = str_replace('°', '', $sheet->getCell('A' . $row)->getValue());
+                $sign = str_replace('°', '', $sheet->getCell('D' . $row)->getValue());
+                $newSign[$oldSign] = $sign;
+            }
+        });
+
+        $this->line('');
+        $this->line(count($newSign).' translations read');
+        $this->output->newLine(2);
+
+
+        // Step 4: Read keywords
         $sheet = $reader->getSheetByName('Stichwortverzeichnis');
         $maxRow = $sheet->getHighestRow('A');
 
         DB::table('keywords')->truncate();
 
         $lastHeading = '';
-        $this->withProgressBar(range(2, $maxRow), function($row) use ($sheet, $signatures, &$lastHeading) {
+        $this->withProgressBar(range(2, $maxRow), function($row) use ($sheet, $signatures, &$lastHeading, $newSign) {
             if ($sheet->getCell('C'.$row)->getValue() != '') {
                 $sign = str_replace('°', '', $sheet->getCell('C' . $row)->getValue());
-                if (isset($signatures[$sign])) {
-                    $title = $sheet->getCell('A'.$row)->getValue();
-                    if (substr(trim($title), 0, 1) == '-') {
-                        $title = $lastHeading.', '.Str::after($title, '- ');
-                    }
-                    Keyword::create(['reference' => $sign, 'title' => $title]);
+                if (substr($sign, 0, 1)=='=') {
+                    $sign = str_replace('°', '', $sheet->getCell('B' . $row)->getValue());
+                    $sign = $newSign[$sign] ?? 'NONE';
+                }
+                $title = $sheet->getCell('A'.$row)->getValue();
+                if (Str::contains($title, '- ','- ')) {
+                    $title = $lastHeading.', '.Str::after($title, '- ');
+                } else {
+                    $lastHeading = $title;
+                }
+                if (isset($signatures[$sign]) && is_numeric(substr($sign, 0, 1))) {
+                    Keyword::firstOrCreate(['reference' => $sign, 'title' => $title]);
                 }
 
             } else {
-                $lastHeading = $sheet->getCell('A'.$row)->getValue();
+                $title = $sheet->getCell('A'.$row)->getValue();
+                if (!Str::contains($title, ' s.') && !Str::contains($title, '- ')) {
+                    $lastHeading = trim($title);
+                }
             }
         });
 
@@ -181,6 +228,7 @@ class ImportSignaturesFromExcel extends Command
         $this->line(Keyword::count().' keywords imported');
         $this->output->newLine(2);
 
+        $this->info('Done in '.abs(Carbon::now()->diffInSeconds($start)).' seconds');
 
     }
 }
