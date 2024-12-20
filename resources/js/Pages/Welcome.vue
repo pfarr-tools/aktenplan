@@ -62,6 +62,9 @@ export default {
                                    placeholder="Deine Suche" autofocus required v-model="queryString"/>
                             <label for="email">Suche im Aktenplan</label>
                         </div>
+                        <div class="text-xs text-muted">
+                            <a href="/datei">Wie soll meine Datei heißen?</a>
+                        </div>
                     </div>
                 </div>
                 <div v-if="null !== results" class="row justify-content-center mt-4">

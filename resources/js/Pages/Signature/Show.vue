@@ -125,6 +125,9 @@ export default {
                             </div>
                         </div>
                     </small>
+                    <div class="mt-3 text-xs text-muted">
+                        <a :href="'/datei/'+signature.sign">Wie soll meine Datei heißen?</a>
+                    </div>
 
                     <div class="my-5">
                         <small>

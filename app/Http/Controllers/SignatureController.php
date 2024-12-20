@@ -112,6 +112,7 @@ class SignatureController extends Controller
 
         return response()->json(SignatureResource::collection(Signature::with(['oldSignatures', 'keywords'])
             ->where('title', 'like', "%{$query}%")
+            ->orWhere('sign', 'like', "{$query}%")
             ->orWhereHas('keywords', function ($q) use ($query) {
                 $q->where('title', 'like', "%{$query}%");
             })
