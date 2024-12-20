@@ -39,10 +39,13 @@ Route::get('/', function () {
 
 Route::get('/az/{signature:sign}', [SignatureController::class, 'show'])->name('signature.show');
 Route::get('/label/{signature:sign}_{key}_{col}_{row}_{label}.{extension}', [SignatureController::class, 'label'])->name('signature.label');
+Route::get('/datei/{signature:sign?}', function(\App\Models\Signature $signature = null) {
+    return Inertia::render('Filename', compact('signature'));
+})->name('filename.wizard');
 
 Route::name('api.')->prefix('api')->group(function() {
     Route::get('/query/{query}', [SignatureController::class, 'query'])->name('query');
-    Route::get('/az/{signature:sign}', [SignatureController::class, 'showApi'])->name('signature.show');
+    Route::get('/az/{sign}', [SignatureController::class, 'showApi'])->name('signature.show');
 });
 
 require __DIR__.'/auth.php';

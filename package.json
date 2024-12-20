@@ -2,8 +2,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "vite --host",
-        "build": "vite build"
+        "dev": "vite --host 0.0.0.0",
+        "build": "vite build",
+        "watch": "vite build --watch"
     },
     "devDependencies": {
         "@inertiajs/vue3": "^1.0.0",
@@ -20,6 +21,7 @@
     "dependencies": {
         "bootstrap": "^5.3.3",
         "lodash": "^4.17.21",
+        "vue-select": "^4.0.0-beta.6",
         "vue-selectize": "^0.0.3"
     }
 }

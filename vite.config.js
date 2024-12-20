@@ -32,6 +32,8 @@ import fs from 'fs'
 
 export default defineConfig({
     server: {
+        host: 'aktenplan.pfarr.tools', // Bind Vite to your domain
+        port: 5173,  // Specify the port for the Vite dev server (default is 5173)
         hmr: {
             host: 'aktenplan.pfarr.tools',
         },
