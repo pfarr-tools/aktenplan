@@ -29,6 +29,18 @@
     <meta http-equiv="Reply-to" content="chris@toph.de"/>
 
     <!-- Scripts -->
+    <script>
+        window.EchoConfig = {
+            broadcaster: 'pusher',
+            key: '{{ config('broadcasting.connections.pusher.key') }}',
+            cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
+            wsHost: '{{ config('broadcasting.connections.pusher.options.host') }}',
+            wsPort: {{ config('broadcasting.connections.pusher.options.port') }},
+            wssPort: {{ config('broadcasting.connections.pusher.options.port') }},
+            forceTLS: {{ config('broadcasting.connections.pusher.options.scheme') === 'https' ? 'true' : 'false' }},
+            encrypted: true,
+        };
+    </script>
     @routes
     @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
     @inertiaHead

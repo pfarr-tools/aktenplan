@@ -28,6 +28,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SignatureController;
+use App\Http\Controllers\UploadController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -42,6 +43,9 @@ Route::get('/label/{signature:sign}_{key}_{col}_{row}_{label}.{extension}', [Sig
 Route::get('/datei/{signature:sign?}', function(\App\Models\Signature $signature = null) {
     return Inertia::render('Filename', compact('signature'));
 })->name('filename.wizard');
+
+Route::get('/upload', [UploadController::class, 'show'])->name('upload.show');
+Route::post('/upload', [UploadController::class, 'store'])->name('upload.store');
 
 Route::name('api.')->prefix('api')->group(function() {
     Route::get('/query/{query}', [SignatureController::class, 'query'])->name('query');

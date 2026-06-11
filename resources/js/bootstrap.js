@@ -29,3 +29,20 @@ import axios from 'axios';
 window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+import Echo from 'laravel-echo';
+
+import Pusher from 'pusher-js';
+window.Pusher = Pusher;
+
+window.Echo = new Echo({
+    broadcaster: window.EchoConfig.broadcaster,
+    key: window.EchoConfig.key,
+    cluster: window.EchoConfig.cluster,
+    wsHost: window.EchoConfig.wsHost,
+    wsPort: window.EchoConfig.wsPort,
+    wssPort: window.EchoConfig.wssPort,
+    forceTLS: window.EchoConfig.forceTLS,
+    encrypted: window.EchoConfig.encrypted,
+    enabledTransports: ['ws', 'wss'],
+});
