@@ -33,6 +33,21 @@ use Illuminate\Support\Str;
 class AktenplanService
 {
     /**
+     * Small, explicitly documented synonym groups for common search terms.
+     * This is deliberately not a full thesaurus: it only bridges spellings
+     * that occur frequently in questions about the plan.
+     */
+    private const SYNONYMS = [
+        ['aktenzeichen', 'az', 'signatur'],
+        ['lizenz', 'lizenzen', 'softwarelizenz', 'softwarelizenzen'],
+        ['heizung', 'heizanlage', 'heizungsanlage'],
+        ['reparatur', 'reparaturen', 'instandsetzung'],
+        ['austausch', 'ersatz', 'ersatzbeschaffung'],
+        ['dokument', 'dokumente', 'unterlage', 'schriftgut'],
+        ['pfarrhaus', 'pfarrwohnung'],
+    ];
+
+    /**
      * Returns the canonical HTML URL of a signature.
      */
     public function canonicalUrl(string $sign): string
@@ -311,9 +326,75 @@ class AktenplanService
     }
 
     /**
+     * German spellings a user may type for the same concept. Produces a
+     * deliberately small set of variants: hyphen/space, umlaut transliteration,
+     * common plural suffixes and the documented synonym groups.
+     *
+     * @return array<int, string>
+     */
+    public function termVariants(string $term): array
+    {
+        $term = mb_strtolower(trim($term));
+        if ($term === '' || ctype_digit($term)) {
+            return $term === '' ? [] : [$term];
+        }
+
+        $variants = [$term];
+
+        if (str_contains($term, '-')) {
+            $variants[] = str_replace('-', ' ', $term);
+        }
+        if (str_contains($term, ' ')) {
+            $variants[] = str_replace(' ', '-', $term);
+        }
+
+        $transliterated = str_replace(['ä', 'ö', 'ü', 'ß'], ['a', 'o', 'u', 'ss'], $term);
+        if ($transliterated !== $term) {
+            $variants[] = $transliterated;
+        }
+
+        foreach (self::SYNONYMS as $group) {
+            // Do not broaden compounds that already contain a group member:
+            // "Softwarelizenzen" should not turn into every "Lizenz" variant.
+            $alreadySpecific = false;
+            foreach ($group as $synonym) {
+                if (str_contains($term, $synonym)) {
+                    $alreadySpecific = true;
+                    break;
+                }
+            }
+            if ($alreadySpecific) {
+                continue;
+            }
+            if (in_array($term, $group, true)) {
+                foreach ($group as $synonym) {
+                    $variants[] = $synonym;
+                }
+            }
+        }
+
+        // Strip frequent German plural/genitive endings. Only apply this to
+        // reasonably long words to avoid meaningless short stems.
+        foreach (array_values(array_unique($variants)) as $variant) {
+            foreach (['ern', 'en', 'er', 'es', 'e', 's'] as $suffix) {
+                if (mb_strlen($variant) < mb_strlen($suffix) + 5 || ! str_ends_with($variant, $suffix)) {
+                    continue;
+                }
+                $stem = mb_substr($variant, 0, -mb_strlen($suffix));
+                if (mb_strlen($stem) >= 4) {
+                    $variants[] = $stem;
+                }
+            }
+        }
+
+        return array_values(array_unique(array_filter($variants)));
+    }
+
+    /**
      * Search using the same logic for every endpoint. Several terms are
      * combined with AND; a term itself may match sign, title, keyword or a
-     * former Aktenzeichen. Results are ordered by relevance.
+     * former Aktenzeichen, including documented word variants. Results are
+     * ordered by relevance.
      */
     public function matchingSignatures(string $query, int $limit = 0): Collection
     {
@@ -325,20 +406,25 @@ class AktenplanService
         $builder = Signature::with(['keywords', 'oldSignatures']);
 
         foreach ($terms as $term) {
-            $builder->where(function ($queryBuilder) use ($term) {
-                if (ctype_digit($term)) {
-                    $queryBuilder->where('sign', 'like', $term.'%')
-                        ->orWhereHas('oldSignatures', fn ($q) => $q->where('sign', 'like', $term.'%'));
+            $variants = $this->termVariants($term);
+            $builder->where(function ($queryBuilder) use ($variants, $term) {
+                foreach ($variants as $index => $variant) {
+                    $queryBuilder->{$index === 0 ? 'where' : 'orWhere'}(function ($group) use ($variant, $term) {
+                        if (ctype_digit($term)) {
+                            $group->where('sign', 'like', $variant.'%')
+                                ->orWhereHas('oldSignatures', fn ($q) => $q->where('sign', 'like', $variant.'%'));
 
-                    return;
+                            return;
+                        }
+
+                        $needle = '%'.$variant.'%';
+                        $group->where('title', 'like', $needle)
+                            ->orWhere('sign', 'like', $needle)
+                            ->orWhere('folder_path', 'like', $needle)
+                            ->orWhereHas('keywords', fn ($q) => $q->where('title', 'like', $needle))
+                            ->orWhereHas('oldSignatures', fn ($q) => $q->where('title', 'like', $needle));
+                    });
                 }
-
-                $needle = '%'.$term.'%';
-                $queryBuilder->where('title', 'like', $needle)
-                    ->orWhere('sign', 'like', $needle)
-                    ->orWhere('folder_path', 'like', $needle)
-                    ->orWhereHas('keywords', fn ($q) => $q->where('title', 'like', $needle))
-                    ->orWhereHas('oldSignatures', fn ($q) => $q->where('title', 'like', $needle));
             });
         }
 
@@ -371,34 +457,41 @@ class AktenplanService
 
         $score = 0;
         foreach ($terms as $term) {
-            $term = mb_strtolower($term);
+            $best = 0;
+            foreach ($this->termVariants($term) as $variant) {
+                $variant = mb_strtolower($variant);
+                $points = 0;
 
-            if ($sign === $term) {
-                $score += 100;
-            } elseif (str_starts_with($sign, $term)) {
-                $score += 50;
-            } elseif (str_contains($sign, $term)) {
-                $score += 25;
-            }
+                if ($sign === $variant) {
+                    $points += 100;
+                } elseif (str_starts_with($sign, $variant)) {
+                    $points += 50;
+                } elseif (str_contains($sign, $variant)) {
+                    $points += 25;
+                }
 
-            if ($title === $term) {
-                $score += 40;
-            } elseif (str_contains($title, $term)) {
-                $score += 20;
-            }
+                if ($title === $variant) {
+                    $points += 40;
+                } elseif (str_contains($title, $variant)) {
+                    $points += 20;
+                }
 
-            if (in_array($term, $keywords, true)) {
-                $score += 15;
+                if (in_array($variant, $keywords, true)) {
+                    $points += 15;
+                }
+                if (in_array($variant, $oldSigns, true)) {
+                    $points += 12;
+                }
+                if (in_array($variant, $oldTitles, true)) {
+                    $points += 10;
+                }
+                if ($folder !== '' && str_contains($folder, $variant)) {
+                    $points += 3;
+                }
+
+                $best = max($best, $points);
             }
-            if (in_array($term, $oldSigns, true)) {
-                $score += 12;
-            }
-            if (in_array($term, $oldTitles, true)) {
-                $score += 10;
-            }
-            if ($folder !== '' && str_contains($folder, $term)) {
-                $score += 3;
-            }
+            $score += $best;
         }
 
         return $score;

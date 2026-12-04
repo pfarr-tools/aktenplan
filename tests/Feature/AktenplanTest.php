@@ -29,8 +29,14 @@ class AktenplanTest extends TestCase
             'cross_references' => 'Besetzung von Pfarrstellen s. 1.2',
         ]);
         Signature::create(['sign' => '2', 'title' => 'Finanzen', 'folder_path' => '2 Finanzen']);
+        Signature::create([
+            'sign' => '2.1',
+            'title' => 'Microsoft 365 Lizenzen beantragen',
+            'folder_path' => '2 Finanzen\\2.1 Lizenzen',
+        ]);
 
         Keyword::create(['reference' => '1.2.3', 'title' => 'Softwarelizenzen']);
+        Keyword::create(['reference' => '2.1', 'title' => 'Microsoft 365 Lizenzen']);
         OldSignature::create([
             'sign' => '1.2.03',
             'title' => 'Haushaltsplan (alt)',
@@ -184,6 +190,16 @@ class AktenplanTest extends TestCase
         $this->get('/search.json?q=doesnotexist')->assertJsonPath('total', 0);
         $this->get('/search.json?q=Softwarelizenzen&limit=1000')->assertJsonPath('limit', 100);
         $this->get('/search.json?q=Softwarelizenzen&limit=0')->assertJsonPath('limit', 1);
+    }
+
+    public function test_search_supports_german_word_forms_and_synonyms(): void
+    {
+        $this->get('/search.json?q=Lizenz')->assertJsonPath('results.0.sign', '2.1');
+        $this->get('/search.json?q=Haushaltspläne')->assertJsonPath('results.0.sign', '1.2.3');
+        $this->get('/search.json?q=Microsoft-365-Lizenzen')->assertJsonPath('results.0.sign', '2.1');
+
+        // The existing live endpoint uses the same search implementation.
+        $this->get('/api/query/Lizenz')->assertJsonPath('0.sign', '2.1');
     }
 
     public function test_existing_live_search_endpoint_keeps_its_resource_shape(): void
