@@ -102,11 +102,38 @@ kanonische URLs, Open-Graph-Metadaten und JSON-LD-Brotkrumnavigation.
 Fachliche Inhalte aus dem offiziellen Aktenplan sind in den Ausgaben
 ausdrücklich von redaktionellen Ergänzungen dieser Website unterschieden.
 Antworten werden mit `ETag`, `Last-Modified` und `Cache-Control` ausgeliefert;
-bei Datenänderungen werden sie automatisch invalidiert.
+bei Datenänderungen werden sie automatisch invalidiert. Zum Schutz vor
+missbräuchlichen Anfragen gelten großzügige Grenzen: 120 Anfragen pro Minute
+für lesende Endpoints, 60 für Index, Sitemap und vollständige Exporte
+(konfigurierbar in `config/aktenplan.php`; Crawler werden dadurch nicht blockiert).
 
 Die Quelle und der Versionsstand lassen sich über `AKTENPLAN_SOURCE`,
 `AKTENPLAN_PUBLISHER`, `AKTENPLAN_VERSION` und `AKTENPLAN_DESCRIPTION`
 in `.env` überschreiben.
+
+### Verifikation und Grenzen
+
+Die technisch überprüfbaren Voraussetzungen lassen sich mit folgendem Skript
+gegen eine laufende Installation prüfen:
+
+    ./scripts/verify-search-visibility.sh https://aktenplan.pfarr.tools
+
+Das Skript prüft Statuscodes, Content-Types, Fachinhalte ohne JavaScript,
+Metadaten, Sitemap/Crawler-Regeln, `noindex`, Caching und das Fehlen von
+Session-Cookies. Einfeitige Indexierung durch externe Dienste ist damit
+**nicht** garantiert: ChatGPT, Claude und Gemini entscheiden selbst, welche
+Seiten sie abrufen und wann sie diese indexieren. Issue #1 Abschnitt 8.2
+bleibt daher eine manuelle Prüfung in neuen Konversationen ohne
+Custom GPT, Plugin oder MCP-Integration, zum Beispiel:
+
+- „Lies https://aktenplan.pfarr.tools/az/15.37 und erkläre mir, welche Dokumente dort abgelegt werden sollen.“
+- „Finde den Aktenplan der Evangelischen Landeskirche in Württemberg.“
+- „Suche auf aktenplan.pfarr.tools das passende Aktenzeichen für die Beantragung von Microsoft-365-Lizenzen.“
+- „Vergleiche die möglichen Aktenzeichen für die Reparatur bzw. den Austausch einer Gemeindehausheizung.“
+
+Bei der Bewertung zählen korrekte Aktenzeichen, Übereinstimmung mit den
+offiziellen Inhalten, Berücksichtigung der Hierarchie, nachvollziehbare
+Begründung, Quellenverweise und keine erfundenen Aktenzeichen.
 
 ## Lizenz
 
