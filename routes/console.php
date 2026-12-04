@@ -26,8 +26,6 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-use App\Console\Commands\ImportSignaturesFromExcel;
-use Illuminate\Support\Facades\Schedule;
-
-Schedule::command(ImportSignaturesFromExcel::class)->daily();
+// Einträge werden manuell über `php artisan aktenplan:import` aktualisiert,
+// nachdem eine neue aktenplan.xlsm bereitgestellt wurde.
 
