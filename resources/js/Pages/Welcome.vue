@@ -65,6 +65,12 @@ export default {
                         <div class="text-xs text-muted">
                             <a href="/datei">Wie soll meine Datei heißen?</a>
                         </div>
+                        <div class="mt-2 text-xs text-muted">
+                            <a href="/az">Aktenplan-Index</a> ·
+                            <a href="/search">Suchseite ohne JavaScript</a> ·
+                            <a href="/aktenplan.md">Aktenplan als Markdown</a> ·
+                            <a href="/llms.txt">llms.txt</a>
+                        </div>
                     </div>
                 </div>
                 <div v-if="null !== results" class="row justify-content-center mt-4">

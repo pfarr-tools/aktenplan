@@ -1,0 +1,123 @@
+name: ${COMPOSE_PROJECT_NAME:-aktenplan-production}
+
+x-app: &app
+  image: ${AKTENPLAN_IMAGE:-local/aktenplan:production}
+  build:
+    context: .
+    dockerfile: Dockerfile
+    target: production
+    args:
+      UID: ${AKTENPLAN_UID:-1000}
+      GID: ${AKTENPLAN_GID:-1000}
+  env_file:
+    - path: .env
+      required: true
+  environment: &app-environment
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?APP_KEY muss in .env gesetzt sein}
+    DB_CONNECTION: mysql
+    DB_HOST: mariadb
+    DB_PORT: ${DB_PORT:-3306}
+    DB_DATABASE: ${DB_DATABASE:?DB_DATABASE muss in .env gesetzt sein}
+    DB_USERNAME: ${DB_USERNAME:?DB_USERNAME muss in .env gesetzt sein}
+    DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD muss in .env gesetzt sein}
+    QUEUE_CONNECTION: database
+    CACHE_STORE: database
+    SESSION_DRIVER: database
+  working_dir: /var/www/html
+  volumes:
+    - ./storage:/var/www/html/storage
+    - ./aktenplan.xlsm:/var/www/html/aktenplan.xlsm:ro
+  restart: unless-stopped
+  depends_on:
+    mariadb:
+      condition: service_healthy
+  networks: [aktenplan]
+
+services:
+  mariadb:
+    image: mariadb:latest@sha256:5d851e999b84625ef9810589e832686cae58453452698ee69e2980041e626eb2
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:?DB_DATABASE muss in .env gesetzt sein}
+      MARIADB_USER: ${DB_USERNAME:?DB_USERNAME muss in .env gesetzt sein}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD muss in .env gesetzt sein}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD muss in .env gesetzt sein}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'mariadb-admin ping -h localhost -u root -p"$$MARIADB_ROOT_PASSWORD" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [aktenplan]
+
+  app:
+    <<: *app
+    healthcheck:
+      test: [CMD-SHELL, php-fpm -t]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  assets:
+    image: ${AKTENPLAN_IMAGE:-local/aktenplan:production}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        UID: ${AKTENPLAN_UID:-1000}
+        GID: ${AKTENPLAN_GID:-1000}
+    user: root
+    command:
+      - sh
+      - -lc
+      - find /public -mindepth 1 -maxdepth 1 -exec rm -rf {} + && cp -a /var/www/html/public/. /public/
+    volumes:
+      - public_assets:/public
+    restart: "no"
+    networks: [aktenplan]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+    volumes:
+      - public_assets:/var/www/html/public:ro
+      - ./docker/caddy/Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+      assets:
+        condition: service_completed_successfully
+    networks: [frontend, aktenplan]
+
+  queue:
+    <<: *app
+    command: php artisan queue:work --sleep=3 --tries=3 --timeout=120
+    healthcheck:
+      disable: true
+
+  scheduler:
+    <<: *app
+    command: php artisan schedule:work
+    healthcheck:
+      disable: true
+
+networks:
+  frontend:
+  aktenplan:
+
+volumes:
+  mariadb_data:
+  public_assets:
+  caddy_data:
+  caddy_config:

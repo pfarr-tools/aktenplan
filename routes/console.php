@@ -26,6 +26,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-use App\Console\Commands\ImportSignatures;
+use App\Console\Commands\ImportSignaturesFromExcel;
 use Illuminate\Support\Facades\Schedule;
+
+Schedule::command(ImportSignaturesFromExcel::class)->daily();
 

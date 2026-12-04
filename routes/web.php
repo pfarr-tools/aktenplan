@@ -26,6 +26,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+use App\Http\Controllers\AktenplanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SignatureController;
 use App\Http\Controllers\UploadController;
@@ -38,7 +39,33 @@ Route::get('/', function () {
 });
 
 
-Route::get('/az/{signature:sign}', [SignatureController::class, 'show'])->name('signature.show');
+/*
+ * Öffentliche, lesende Zugänge für Menschen, Suchmaschinen und KI-Websuche.
+ * Alle Endpoints werden aus derselben Datenbasis erzeugt und mit
+ * Revalidierungs-Headers ausgeliefert (siehe CachePublicResponses).
+ */
+Route::middleware('cache.public')->group(function () {
+    Route::get('/az', [AktenplanController::class, 'index'])->name('az.index');
+    Route::get('/az/{sign}/subtree.md', [AktenplanController::class, 'subtreeMarkdown'])
+        ->where('sign', '[^/]*?')->name('signature.subtree');
+    Route::get('/az/{sign}.md', [AktenplanController::class, 'signatureMarkdown'])
+        ->where('sign', '[^/]*?')->name('signature.markdown');
+    Route::get('/az/{sign}.json', [AktenplanController::class, 'signatureJson'])
+        ->where('sign', '[^/]*?')->name('signature.json');
+
+    Route::get('/sitemap.xml', [AktenplanController::class, 'sitemap'])->name('sitemap');
+    Route::get('/robots.txt', [AktenplanController::class, 'robots'])->name('robots');
+
+    Route::get('/search.json', [AktenplanController::class, 'searchJson'])->name('search.json');
+    Route::get('/search', [AktenplanController::class, 'search'])->name('search');
+
+    Route::get('/aktenplan.md', [AktenplanController::class, 'fullMarkdown'])->name('aktenplan.markdown');
+    Route::get('/llms.txt', [AktenplanController::class, 'llms'])->name('llms.txt');
+    Route::get('/llms-full.txt', [AktenplanController::class, 'llmsFull'])->name('llms-full.txt');
+
+    Route::get('/az/{signature:sign}', [SignatureController::class, 'show'])->name('signature.show');
+});
+
 Route::get('/label/{signature:sign}_{key}_{col}_{row}_{label}.{extension}', [SignatureController::class, 'label'])->name('signature.label');
 Route::get('/datei/{signature:sign?}', function(\App\Models\Signature $signature = null) {
     return Inertia::render('Filename', compact('signature'));
@@ -51,5 +78,3 @@ Route::name('api.')->prefix('api')->group(function() {
     Route::get('/query/{query}', [SignatureController::class, 'query'])->name('query');
     Route::get('/az/{sign}', [SignatureController::class, 'showApi'])->name('signature.show');
 });
-
-require __DIR__.'/auth.php';

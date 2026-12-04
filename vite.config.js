@@ -28,19 +28,26 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
-import fs from 'fs'
+import fs from 'node:fs';
+
+const host = process.env.VITE_HOST || 'localhost';
+const cert = process.env.VITE_DEV_CERT;
+const key = process.env.VITE_DEV_KEY;
+const https = cert && key ? { cert: fs.readFileSync(cert), key: fs.readFileSync(key) } : undefined;
+const publicPort = Number(process.env.VITE_PUBLIC_PORT || process.env.VITE_PORT || 5173);
+const protocol = https ? 'https' : 'http';
 
 export default defineConfig({
     server: {
-        host: 'aktenplan.pfarr.tools', // Bind Vite to your domain
-        port: 5173,  // Specify the port for the Vite dev server (default is 5173)
+        host: '0.0.0.0',
+        port: Number(process.env.VITE_PORT || 5173),
+        strictPort: true,
+        origin: `${protocol}://${host}:${publicPort}`,
         hmr: {
-            host: 'aktenplan.pfarr.tools',
+            host,
+            clientPort: publicPort,
         },
-        https: {
-            key: fs.readFileSync('/home/peregrinus/.certs/aktenplan/privkey.pem'),
-            cert: fs.readFileSync('/home/peregrinus/.certs/aktenplan/cert.pem'),
-        },
+        https,
     },
     plugins: [
         laravel({

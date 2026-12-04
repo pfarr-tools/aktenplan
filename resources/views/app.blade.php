@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title inertia>{{ config('app.name', 'Aktenplan') }}</title>
+    <title @if(!isset($pageTitle)) inertia @endif>{{ $pageTitle ?? config('app.name', 'Aktenplan') }}</title>
 
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     <!-- Google fonts-->
@@ -21,7 +21,18 @@
     <meta name="robots" content="INDEX,FOLLOW"/>
     <meta http-equiv="content-Language" content="de"/>
     <meta name="description"
-          content="Aktenplan der Evangelischen Landeskirche in Württemberg"/>
+          content="{{ $pageDescription ?? 'Aktenplan der Evangelischen Landeskirche in Württemberg' }}"/>
+    @if(isset($canonicalUrl))
+        <link rel="canonical" href="{{ $canonicalUrl }}"/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="{{ $pageTitle ?? config('app.name', 'Aktenplan') }}"/>
+        <meta property="og:description" content="{{ $pageDescription ?? '' }}"/>
+        <meta property="og:url" content="{{ $canonicalUrl }}"/>
+        <meta property="og:locale" content="de_DE"/>
+    @endif
+    @if(isset($jsonLd))
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    @endif
     <meta name="keywords" content="pfarrer,pfarrerin,aktenplan,landeskirche,evangelisch,württemberg,pfarr.tools"/>
     <meta name="author" content="Christoph Fischer"/>
     <meta name="publisher" content="pfarr.tools"/>
@@ -34,9 +45,9 @@
             broadcaster: 'pusher',
             key: '{{ config('broadcasting.connections.pusher.key') }}',
             cluster: '{{ config('broadcasting.connections.pusher.options.cluster') }}',
-            wsHost: '{{ config('broadcasting.connections.pusher.options.host') }}',
-            wsPort: {{ config('broadcasting.connections.pusher.options.port') }},
-            wssPort: {{ config('broadcasting.connections.pusher.options.port') }},
+            wsHost: '{{ config('broadcasting.connections.pusher.options.client_host') }}',
+            wsPort: {{ config('broadcasting.connections.pusher.options.client_port') }},
+            wssPort: {{ config('broadcasting.connections.pusher.options.client_port') }},
             forceTLS: {{ config('broadcasting.connections.pusher.options.scheme') === 'https' ? 'true' : 'false' }},
             encrypted: true,
         };
@@ -46,6 +57,11 @@
     @inertiaHead
 </head>
 <body class="font-sans antialiased">
-@inertia
+@if(isset($ssrHtml))
+    {{-- Vollständiger Fachinhalt in der initialen Antwort. Vue ersetzt den Inhalt von #app beim Mounten. --}}
+    <div id="app" data-page="{{ json_encode($page) }}">{!! $ssrHtml !!}</div>
+@else
+    @inertia
+@endif
 </body>
 </html>

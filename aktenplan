@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+compose() { docker compose -f "$ROOT/compose.yaml" "$@"; }
+production_compose() { docker compose -f "$ROOT/compose.production.yaml" "$@"; }
+
+require_production_files() {
+  if [[ ! -f "$ROOT/aktenplan.xlsm" ]]; then
+    echo 'Missing aktenplan.xlsm. Copy the production source workbook into the project root.' >&2
+    exit 2
+  fi
+  for file in "$ROOT/storage/app/ap.txt" "$ROOT/storage/app/ap22.txt"; do
+    if [[ ! -f "$file" ]]; then
+      echo "Missing $file. Restore the required Aktenplan source data before deployment." >&2
+      exit 2
+    fi
+  done
+}
+
+usage() {
+  cat <<'EOF'
+Aktenplan Docker helper
+
+Development:
+  ./aktenplan bootstrap
+  ./aktenplan up|down|restart|status|logs [Argumente]
+  ./aktenplan shell
+  ./aktenplan artisan <Befehl>
+  ./aktenplan composer <Befehl>
+  ./aktenplan npm <Befehl>
+  ./aktenplan test [Datei|Optionen]
+  ./aktenplan fresh --force
+
+Production (compose.production.yaml, managed MariaDB database):
+  ./aktenplan prod build
+  ./aktenplan prod install
+  ./aktenplan prod update
+  ./aktenplan prod up|down|restart|status|logs [Argumente]
+  ./aktenplan prod shell
+  ./aktenplan prod artisan <Befehl>
+  ./aktenplan prod compose <Compose-Befehl> [Argumente]
+
+Configuration:
+  Development settings come from compose.yaml and may be overridden in .env.
+  Production requires APP_KEY and DB_* values in .env.
+EOF
+}
+
+run_development() {
+  local command="${1:-help}"
+  shift || true
+  case "$command" in
+    bootstrap) exec "$ROOT/scripts/bootstrap.sh" "$@" ;;
+    up) compose up -d "$@" ;;
+    down) compose down "$@" ;;
+    restart) compose restart "$@" ;;
+    status|ps) compose ps "$@" ;;
+    logs) compose logs -f "$@" ;;
+    build) compose build "$@" ;;
+    shell) compose exec app bash "$@" ;;
+    artisan)
+      if [[ "${1:-}" == test ]]; then
+        cat >&2 <<'EOF'
+./aktenplan artisan test is guarded because it can use the configured database.
+Use ./aktenplan test to run against an isolated SQLite in-memory database.
+EOF
+        exit 2
+      fi
+      compose exec --user www-data -e XDG_CONFIG_HOME=/tmp/config app php artisan "$@"
+      ;;
+    composer) compose exec --user www-data app composer "$@" ;;
+    npm) compose run --rm --no-deps vite npm "$@" ;;
+    test)
+      compose exec \
+        --user www-data \
+        -e APP_ENV=testing \
+        -e DB_CONNECTION=sqlite \
+        -e DB_DATABASE=:memory: \
+        -e APP_KEY='base64:MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI=' \
+        app php artisan test "$@"
+      ;;
+    fresh)
+      if [[ "${1:-}" != --force ]]; then
+        echo 'This deletes the development database. Run ./aktenplan fresh --force to continue.' >&2
+        exit 2
+      fi
+      shift
+      compose exec app php artisan migrate:fresh --seed --force "$@"
+      ;;
+    exec) compose exec "$@" ;;
+    help|-h|--help) usage ;;
+    *) echo "Unknown command: $command" >&2; usage >&2; exit 2 ;;
+  esac
+}
+
+run_production() {
+  local command="${1:-help}"
+  shift || true
+  if [[ "$command" == build || "$command" == install || "$command" == update ]]; then
+    export AKTENPLAN_UID="${AKTENPLAN_UID:-$(id -u)}"
+    export AKTENPLAN_GID="${AKTENPLAN_GID:-$(id -g)}"
+  fi
+  case "$command" in
+    build) production_compose build --pull "$@" ;;
+    install)
+      require_production_files
+      if [[ ! -f .env ]]; then
+        echo 'Missing .env. Configure the production application key and database first.' >&2
+        exit 2
+      fi
+      production_compose build --pull
+      production_compose up -d mariadb
+      production_compose run --rm --no-deps --user www-data app php artisan migrate --force
+      production_compose up -d
+      ;;
+    update)
+      require_production_files
+      if [[ ! -f .env ]]; then
+        echo 'Missing .env. Configure the production application key and database first.' >&2
+        exit 2
+      fi
+      production_compose build --pull "$@"
+      production_compose up -d mariadb
+      production_compose run --rm --no-deps --user www-data app php artisan migrate --force
+      production_compose up -d
+      ;;
+    up)
+      require_production_files
+      production_compose up -d "$@"
+      ;;
+    down) production_compose down "$@" ;;
+    restart)
+      require_production_files
+      production_compose restart "$@"
+      ;;
+    status|ps) production_compose ps "$@" ;;
+    logs) production_compose logs -f "$@" ;;
+    shell) production_compose exec app bash "$@" ;;
+    artisan)
+      if [[ "${1:-}" == test ]]; then
+        echo 'Running tests against production is disabled.' >&2
+        exit 2
+      fi
+      production_compose exec --user www-data app php artisan "$@"
+      ;;
+    exec) production_compose exec "$@" ;;
+    compose) production_compose "$@" ;;
+    help|-h|--help) usage ;;
+    *) echo "Unknown production command: $command" >&2; usage >&2; exit 2 ;;
+  esac
+}
+
+command="${1:-help}"
+if [[ "$command" == prod || "$command" == production ]]; then
+  shift || true
+  run_production "$@"
+else
+  shift || true
+  run_development "$command" "$@"
+fi

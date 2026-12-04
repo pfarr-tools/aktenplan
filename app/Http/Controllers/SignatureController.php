@@ -33,9 +33,9 @@ use App\Http\Requests\UpdateSignatureRequest;
 use App\Http\Resources\SignatureResource;
 use App\Models\Signature;
 use App\Outputs\OutputFactory;
+use App\Services\AktenplanService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Sign;
 
 class SignatureController extends Controller
 {
@@ -65,14 +65,44 @@ class SignatureController extends Controller
 
     /**
      * Display the specified resource.
+     *
+     * The initial HTML response contains the complete fachliche Inhalt as
+     * semantic markup. Vue replaces it with the existing interactive UI on
+     * mount, so both humans and crawlers receive the same information.
      */
-    public function show(Request $request, Signature $signature)
+    public function show(Request $request, Signature $signature, AktenplanService $aktenplan)
     {
         $signature->load(['keywords', 'oldSignatures']);
-        $signature->children = Signature::where('sign', 'like', $signature->sign . '%')->where('sign', '!=', $signature->sign)->get();
+        $all = $aktenplan->allSignatures();
+        $signature->children = $aktenplan->descendants($signature, $all);
+
         $query = $request->get('query', '');
         $outputs = OutputFactory::list();
-        return Inertia::render('Signature/Show', compact('signature', 'query', 'outputs'));
+
+        $data = $aktenplan->describe($signature, $all);
+        $title = $signature->sign.' '.$signature->title.' - '.config('app.name', 'Aktenplan');
+        $description = $signature->sign.' '.$signature->title.'. '.$aktenplan->description()
+            .' Offizielle Quelle: '.$aktenplan->source().' (Stand '.$aktenplan->version().').';
+
+        $jsonLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => collect($data['path'])->map(fn (array $node, int $index) => [
+                '@type' => 'ListItem',
+                'position' => $index + 1,
+                'name' => $node['sign'].' '.$node['title'],
+                'item' => $node['url'],
+            ])->values()->all(),
+        ];
+
+        return Inertia::render('Signature/Show', compact('signature', 'query', 'outputs'))
+            ->withViewData([
+                'pageTitle' => $title,
+                'pageDescription' => $description,
+                'canonicalUrl' => $data['url'],
+                'jsonLd' => $jsonLd,
+                'ssrHtml' => view('partials.signature-content', ['data' => $data])->render(),
+            ]);
     }
 
     /**
@@ -99,27 +129,13 @@ class SignatureController extends Controller
         //
     }
 
-    public function query($query)
+    /**
+     * Existing live search used by the Vue UI. It shares its search logic
+     * with the public /search and /search.json endpoints.
+     */
+    public function query($query, AktenplanService $aktenplan)
     {
-        if (is_numeric($query)) {
-            return response()->json(SignatureResource::collection(Signature::with(['oldSignatures', 'keywords'])
-                ->where('sign', 'like', "{$query}%")
-                ->orWhereHas('oldSignatures', function ($q) use ($query) {
-                    $q->where('sign', 'like', "{$query}%");
-                })
-                ->get()));
-        }
-
-        return response()->json(SignatureResource::collection(Signature::with(['oldSignatures', 'keywords'])
-            ->where('title', 'like', "%{$query}%")
-            ->orWhere('sign', 'like', "{$query}%")
-            ->orWhereHas('keywords', function ($q) use ($query) {
-                $q->where('title', 'like', "%{$query}%");
-            })
-            ->orWhereHas('oldSignatures', function ($q) use ($query) {
-                $q->where('title', 'like', "%{$query}%");
-            })
-            ->get()));
+        return response()->json(SignatureResource::collection($aktenplan->matchingSignatures((string) $query)));
     }
 
     public function label(Request $request, Signature $signature, $key, $col, $row, $label, $extension)
