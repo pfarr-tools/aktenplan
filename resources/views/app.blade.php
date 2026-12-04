@@ -7,10 +7,9 @@
     <title @if(!isset($pageTitle)) inertia @endif>{{ $pageTitle ?? config('app.name', 'Aktenplan') }}</title>
 
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-    <!-- Google fonts-->
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css"/>
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet"
-          type="text/css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -43,12 +42,14 @@
     @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
     @inertiaHead
 </head>
-<body class="font-sans antialiased">
+<body class="app-body">
+@include('partials.site-header')
 @if(isset($ssrHtml))
     {{-- Vollständiger Fachinhalt in der initialen Antwort. Vue ersetzt den Inhalt von #app beim Mounten. --}}
     <div id="app" data-page="{{ json_encode($page) }}">{!! $ssrHtml !!}</div>
 @else
     @inertia
 @endif
+@include('partials.site-footer')
 </body>
 </html>

@@ -133,9 +133,19 @@ class SignatureController extends Controller
      * Existing live search used by the Vue UI. It shares its search logic
      * with the public /search and /search.json endpoints.
      */
-    public function query($query, AktenplanService $aktenplan)
+    public function query($query, Request $request, AktenplanService $aktenplan)
     {
-        return response()->json(SignatureResource::collection($aktenplan->matchingSignatures((string) $query)));
+        // The live search in the UI can ask for a small result set. Without a
+        // limit a short query may return thousands of signatures, which makes
+        // rendering the dropdown unresponsive.
+        $limit = (int) $request->query('limit', 0);
+        if ($limit < 1 || $limit > 100) {
+            $limit = 0;
+        }
+
+        return response()->json(SignatureResource::collection(
+            $aktenplan->matchingSignatures((string) $query, $limit)
+        ));
     }
 
     public function label(Request $request, Signature $signature, $key, $col, $row, $label, $extension)

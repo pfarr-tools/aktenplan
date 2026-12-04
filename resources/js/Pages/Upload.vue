@@ -1,37 +1,63 @@
 <template>
     <AppLayout title="Neues Verzeichnis hochladen">
-        <section class="page-section my-5" id="queryForm">
-            <div class="container">
-                <div>
-                    <h1>Update für den Aktenplan</h1>
-                    <p v-if="!uploading">Hier kannst du die aktuellste Version des Aktenplans hochladen:</p>
+        <div class="d-flex flex-column gap-4">
+            <header>
+                <p class="app-eyebrow mb-2">Verwaltung</p>
+                <h1 class="h2 mb-2">Update für den Aktenplan</h1>
+                <p class="text-muted mb-0" v-if="!uploading">
+                    Hier kannst du die aktuellste Version des Aktenplans hochladen.
+                </p>
+            </header>
 
-                    <div class="upload-container" v-if="!uploading">
-                        <div class="drop-target" :key="dragging" :class="{dragging: dragging}">
-                            <input class="form-control-file"
-                                   type="file" accept=".xlsx,.xlsm,.xls,.csv,.txt" @change="onFileChange"
-                                   @dragenter="dragEnter" @dragleave="dragLeave" @drop="drop"/>
-                            Hier klicken oder Datei hierher ziehen
+            <section class="app-card" aria-labelledby="aktenplan-upload-title">
+                <div class="card-header" id="aktenplan-upload-title">Datei hochladen</div>
+                <div class="card-body">
+                    <template v-if="!uploading">
+                        <div class="upload-container">
+                            <label class="drop-target" :key="dragging" :class="{dragging: dragging}"
+                                   @dragenter="dragEnter" @dragleave="dragLeave" @drop="drop">
+                                <input class="form-control-file" type="file"
+                                       accept=".xlsx,.xlsm,.xls,.csv,.txt" @change="onFileChange"/>
+                                <span class="d-flex flex-column align-items-center gap-2">
+                                    <i class="fa-solid fa-cloud-arrow-up fa-2x" aria-hidden="true"></i>
+                                    <span class="fw-semibold">Hier klicken oder Datei hierher ziehen</span>
+                                    <span class="small text-muted">Excel- oder Textdatei</span>
+                                </span>
+                            </label>
                         </div>
-                    </div>
-                    <div v-if="uploading">
-                        <p v-if="!processingStarted">Datei wird hochgeladen (#{{ uploadId }}): {{
-                                uploadProgress
-                            }}%</p>
-                        <progress v-if="!processingStarted" :value="uploadProgress" max="100"></progress>
-                        <div v-else>
-                            <ul class="done">
-                                <li v-for="pastLine in pastLines">{{ pastLine }}</li>
-                            </ul>
-                            <p>{{ status || (done ? 'Verarbeitung abgeschlossen.' : 'Upload abgeschlossen; Verarbeitung läuft...') }}
-                                <progress v-if="messageProgress" :value="messageProgress" max="100"></progress>
+                    </template>
+
+                    <template v-else>
+                        <div v-if="!processingStarted">
+                            <p class="d-flex justify-content-between small mb-2">
+                                <span>Datei wird hochgeladen (#{{ uploadId }})</span>
+                                <span>{{ uploadProgress }} %</span>
                             </p>
+                            <div class="progress" role="progressbar" :aria-valuenow="uploadProgress"
+                                 aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" :style="{width: uploadProgress + '%'}"></div>
+                            </div>
                         </div>
+                        <div v-else>
+                            <ul class="done small text-muted mb-3">
+                                <li v-for="pastLine in pastLines" :key="pastLine">{{ pastLine }}</li>
+                            </ul>
+                            <p class="mb-2">
+                                {{ status || (done ? 'Verarbeitung abgeschlossen.' : 'Upload abgeschlossen; Verarbeitung läuft...') }}
+                            </p>
+                            <div v-if="messageProgress" class="progress" role="progressbar"
+                                 :aria-valuenow="messageProgress" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" :style="{width: messageProgress + '%'}"></div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div v-if="errorMessage" class="alert alert-danger mt-3 mb-0" role="alert">
+                        <i class="fa-solid fa-circle-exclamation me-2" aria-hidden="true"></i>{{ errorMessage }}
                     </div>
-                    <p v-if="errorMessage" class="upload-error" role="alert">{{ errorMessage }}</p>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </AppLayout>
 </template>
 
@@ -164,85 +190,46 @@ onUnmounted(stopPolling)
 </script>
 
 <style scoped>
-
 .upload-container {
-    display: inline-block;
     position: relative;
-    height: 6em;
     width: 100%;
 }
 
-
 .drop-target {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0;
-    font-weight: bold;
-    color: darkgray;
-
-    min-height: 6rem;
-    vertical-align: center;
+    min-height: 10rem;
+    border: 2px dashed var(--ak-border, #d9e3eb);
+    border-radius: var(--bs-border-radius, 0.6rem);
+    background: var(--ak-sky, #eaf3fa);
+    color: var(--ak-blue-dark, #0f4775);
     text-align: center;
-    border: solid 1px rgb(206, 212, 218);
-    background-color: #e9ecef;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
-.upload-error {
-    color: #b91c1c;
-    font-weight: bold;
-}
-
+.drop-target:hover,
 .drop-target.dragging {
-    background-color: #fff;
-    border-color: #80bdff;
-    outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background: #fff;
+    border-color: var(--ak-blue, #1769aa);
 }
 
 .form-control-file {
     position: absolute;
-    left: 0;
-    opacity: 0;
-    top: 0;
-    bottom: 0;
+    inset: 0;
     width: 100%;
+    opacity: 0;
+    cursor: pointer;
 }
-
 
 ul.done {
     list-style: none;
+    padding-left: 0;
 }
 
-ul.done li:before {
-    content: '✓';
-}
-
-progress {
-    appearance: none;
-    width: 100%;
-    height: 20px;
-    border: none;
-    border-radius: 10px;
-    background-color: #eee;
-}
-
-progress::-webkit-progress-bar {
-    background-color: #eee;
-    border-radius: 10px;
-}
-
-progress::-webkit-progress-value {
-    background-color: #2196f3;
-    border-radius: 10px;
-}
-
-progress::-moz-progress-bar {
-    background-color: #2196f3;
-    border-radius: 10px;
+ul.done li::before {
+    content: '✓ ';
+    color: var(--bs-success);
 }
 </style>

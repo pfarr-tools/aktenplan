@@ -36,13 +36,15 @@ export default {
 </script>
 
 <template>
-    <div class="hierarchy">
+    <nav class="hierarchy small text-muted" aria-label="Hierarchischer Pfad">
         <hierarchy v-if="signature.parent" :signature="signature.parent" :query="query" />
         <div :class="'ms-'+(signature.sign.replaceAll('.', '').length-1)">
-        <i class="fa fa-chevron-left pe-2"></i>
-        <Link :href="route('signature.show', { signature: signature.sign, query: query })">{{ signature.sign }} {{ signature.title }}</Link>
+            <i class="fa-solid fa-angle-right pe-2" aria-hidden="true"></i>
+            <Link class="text-decoration-none" :href="route('signature.show', { signature: signature.sign, query: query })">
+                {{ signature.sign }} {{ signature.title }}
+            </Link>
         </div>
-    </div>
+    </nav>
 </template>
 
 <style scoped>

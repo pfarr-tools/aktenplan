@@ -38,13 +38,15 @@ export default {
 </script>
 
 <template>
-    <div>
-        <div v-for="(folder, folderIndex) in folders" :class="'ms-'+folderIndex"><span class="fa fa-folder-open"></span> {{ folder }}</div>
+    <div class="folder-path">
+        <div v-for="(folder, folderIndex) in folders" :key="folderIndex" :class="'ms-'+folderIndex">
+            <i class="fa-solid fa-folder-open me-1" aria-hidden="true"></i>{{ folder }}
+        </div>
     </div>
 </template>
 
 <style scoped>
     .fa-folder-open {
-        color: orange;
+        color: var(--ak-accent, #f0aa42);
     }
 </style>

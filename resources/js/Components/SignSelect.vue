@@ -10,10 +10,10 @@
             @option:selecting="selectOption"
             :filterable="false"
             placeholder="Suche nach Aktenzeichen...">
-            <template #option="{title, sign, keywords, old_signatures}">
+            <template #option="{title, sign, keywords}">
                 <b class="fw-bold">{{ sign }} {{ title }}</b>
-                <div v-for="keyword in keywords" class="text-muted">
-                    <small><span class="fa fa-tag"></span> {{ keyword.title }} </small>
+                <div v-for="keyword in keywords" :key="keyword.title" class="text-muted">
+                    <small><i class="fa-solid fa-tag" aria-hidden="true"></i> {{ keyword.title }}</small>
                 </div>
             </template>
 
@@ -27,7 +27,10 @@
 
 <script>
 import vSelect from 'vue-select';
-import 'vue-select/dist/vue-select.css'; // Optional, for styling
+import 'vue-select/dist/vue-select.css';
+import {debounce} from 'lodash';
+
+const MAX_RESULTS = 25;
 
 export default {
     components: {
@@ -38,31 +41,51 @@ export default {
             selectedItem: null,  // Store selected item
             options: [],         // Store options fetched from API
             loading: false,      // Loading state for the select box
+            requestId: 0,        // Ignore answers to outdated searches
         };
     },
+    created() {
+        this.debouncedSearch = debounce((query) => this.performSearch(query), 300);
+    },
+    beforeUnmount() {
+        this.debouncedSearch.cancel();
+        this.requestId++;
+    },
     methods: {
-        async onSearch(query) {
-            if (query.length < 2) {
-                this.options = []; // Optionally clear the options if search string is too short
+        onSearch(query) {
+            this.debouncedSearch(query);
+        },
+        async performSearch(query) {
+            const term = (query || '').trim();
+            this.requestId++;
+            const currentRequest = this.requestId;
+
+            if (term.length < 2) {
+                this.loading = false;
+                this.options = [];
                 return;
             }
 
             this.loading = true;
 
             try {
-                // Make the API request
-                const response = await fetch(`https://aktenplan.pfarr.tools/api/query/${query}`);
+                const response = await fetch(route('api.query', {query: term}) + '?limit=' + MAX_RESULTS);
                 const data = await response.json();
-                console.log('data', data)
-                this.options = data || [];  // Update options with the response
+                if (currentRequest !== this.requestId) return;
+
+                this.options = Array.isArray(data) ? data.slice(0, MAX_RESULTS) : [];
             } catch (error) {
-                console.error('Error fetching data:', error);
+                if (currentRequest === this.requestId) {
+                    console.error('Error fetching data:', error);
+                    this.options = [];
+                }
             } finally {
-                this.loading = false;
+                if (currentRequest === this.requestId) {
+                    this.loading = false;
+                }
             }
         },
         selectOption(e) {
-            console.log('Selecting ', e, e.sign);
             this.$emit('input', e.sign);
             this.$emit('update:modelValue', e.sign);
         }

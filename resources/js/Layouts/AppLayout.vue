@@ -27,55 +27,22 @@
   -->
 
 <script setup>
-import { ref } from 'vue'
 import { Head } from '@inertiajs/vue3'
 
 defineProps({
     title: String,
-    navbarShrink: Boolean,
 })
-
-const showingNavigationDropdown = ref(false)
-
 </script>
 
 <template>
     <div>
         <Head :title="title"/>
 
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand bg-secondary text-uppercase fixed-top" :class="{'navbar-shrink': navbarShrink}"
-             id="mainNav">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="/">
-                    <img src="/img/logo/logo.png" alt="..." class="navbar-brand-icon me-2"/>
-                    <span class="d-none d-md-inline">Aktenplansuche</span></a>
-                <div :class="{show: showingNavigationDropdown}" id="navbarResponsive">
-                    <ul class="navbar-nav ms-auto">
-                        <slot name="navbar"/>
-                    </ul>
-                </div>
+        <!-- Kopfzeile und Fußzeile werden gemeinsam in app.blade.php gerendert. -->
+        <main class="app-main py-4 py-md-5">
+            <div class="container app-container">
+                <slot/>
             </div>
-        </nav>
-
-        <main>
-            <slot/>
-
         </main>
-
     </div>
 </template>
-
-<style scoped>
-#mainNav.navbar-shrink {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
-    height: 62px !important;
-    max-height: 62px !important;
-}
-
-.navbar-brand-icon {
-    max-height: 1.5em;
-}
-
-</style>

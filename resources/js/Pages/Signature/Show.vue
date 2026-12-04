@@ -82,160 +82,110 @@ export default {
 </script>
 
 <template>
-    <AppLayout :title="signature.sign+' '+signature.title">
-        <section class="page-section my-5" id="queryForm">
-            <div class="container">
-                <!-- Contact Section Form-->
-                <div class="row justify-content-center">
-                    <div class="mb-3"><small>
-                        <Link href="/">Zurück zur Suche</Link>
-                    </small></div>
-                    <small>
-                        <hierarchy v-if="signature.parent" :signature="signature.parent" :query="query"/>
-                    </small>
-                    <h1>{{ signature.sign }} {{ signature.title }}</h1>
-                    <div class="text-muted">
-                        <div v-if="signature.old_signatures.length > 0" class="mb-2">
-                            <small>
-                                Alte Aktenzeichen:
-                                <div v-for="oldSignature in signature.old_signatures"
-                                     class="badge bg-light me-1 text-muted">
-                                    {{ oldSignature.sign }} {{ oldSignature.title }}
-                                </div>
-                            </small>
-                        </div>
-                    </div>
-                    <small class="text-muted">
-                        <div v-for="keyword in signature.keywords" class="badge bg-light me-1 text-muted">
-                            <span class="fa fa-tag"></span> {{ keyword.title }}
-                        </div>
-                    </small>
+    <AppLayout :title="signature.sign + ' ' + signature.title">
+        <div class="d-flex flex-column gap-4">
+            <header>
+                <Link class="app-back-link text-decoration-none" href="/">
+                    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>Zurück zur Suche
+                </Link>
+                <hierarchy v-if="signature.parent" class="mt-3 d-block"
+                           :signature="signature.parent" :query="query"/>
+                <p class="app-eyebrow mt-4 mb-2">Aktenzeichen</p>
+                <h1 class="h2 mb-3">{{ signature.sign }} {{ signature.title }}</h1>
 
-                    <small>
-                        <div class="mt-3 row">
-                            <div class="col-md-4">
-                                <folder-path root="Aktenplan 2022" :path="signature.folder_path"/>
-                            </div>
-                            <div v-if="signature.old_signatures.length >0" v-for="oldSig in signature.old_signatures"
-                                 class="col-md-4 text-muted">
-                                <folder-path root="Aktenplan" :path="oldSig.folder_path"/>
-                            </div>
-                            <div v-else class="col-md-4 text-muted">
-                                <folder-path root="Aktenplan" :path="signature.folder_path"/>
-                            </div>
-                        </div>
-                    </small>
-                    <div class="mt-3 text-xs text-muted">
-                        <a :href="'/datei/'+signature.sign">Wie soll meine Datei heißen?</a>
-                    </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <span v-for="oldSignature in signature.old_signatures" :key="oldSignature.sign"
+                          class="badge text-bg-light border fw-normal">
+                        Altes AZ: {{ oldSignature.sign }} {{ oldSignature.title }}
+                    </span>
+                    <span v-for="keyword in signature.keywords" :key="keyword.title"
+                          class="badge text-bg-light border fw-normal">
+                        <i class="fa-solid fa-tag me-1" aria-hidden="true"></i>{{ keyword.title }}
+                    </span>
+                    <a class="btn btn-sm btn-outline-primary" :href="'/datei/' + signature.sign">
+                        <i class="fa-solid fa-file me-1" aria-hidden="true"></i>Dateiname
+                    </a>
+                </div>
+            </header>
 
-                    <div class="my-5">
-                        <small>
-                            <div v-for="child in signature.children">
-                                <div :class="'ms-'+(child.sign.replaceAll('.', '').length-1)">
-                                    <i class="fa fa-chevron-right pe-2"></i>
-                                    <Link :href="route('signature.show', {signature: child.sign, query: query})">
-                                        {{ child.sign }} {{ child.title }}
-                                    </Link>
-                                </div>
-                            </div>
-                        </small>
-                    </div>
-
-                    <hr class="my-5"/>
-                    <h2>Etikett erstellen</h2>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label>Etikettenvorlage</label>
-                                <select v-model="selectedOutput" class="form-control">
-                                    <option v-for="output in myOutputs" :value="output">{{ output.title }}</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
+            <section class="app-card" aria-labelledby="aktenplan-folders-title">
+                <div class="card-header" id="aktenplan-folders-title">Ablagepfad</div>
+                <div class="card-body">
+                    <div class="row gy-3">
                         <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Beschriftung</label>
-                                <input class="form-control"
-                                       v-model="selectedOutput.label"/>
-                            </div>
+                            <folder-path class="folder-path" root="Aktenplan 2022" :path="signature.folder_path"/>
+                        </div>
+                        <div v-for="oldSig in signature.old_signatures" :key="oldSig.sign" class="col-md-6">
+                            <folder-path class="folder-path" root="Aktenplan" :path="oldSig.folder_path"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section v-if="signature.children.length > 0" class="app-card"
+                     aria-labelledby="aktenplan-children-title">
+                <div class="card-header" id="aktenplan-children-title">Untergeordnete Aktenzeichen</div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li v-for="child in signature.children" :key="child.sign"
+                            :class="'ms-' + (child.sign.replaceAll('.', '').length - 1)" class="py-1">
+                            <i class="fa-solid fa-chevron-right text-body-secondary pe-2" aria-hidden="true"></i>
+                            <Link :href="route('signature.show', {signature: child.sign, query: query})">
+                                {{ child.sign }} {{ child.title }}
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="app-card" aria-labelledby="aktenplan-label-title">
+                <div class="card-header" id="aktenplan-label-title">Etikett erstellen</div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="output">Etikettenvorlage</label>
+                            <select id="output" v-model="selectedOutput" class="form-select">
+                                <option v-for="output in myOutputs" :key="output.key" :value="output">{{ output.title }}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="label">Beschriftung</label>
+                            <input id="label" class="form-control" v-model="selectedOutput.label"/>
                         </div>
                         <div class="col-md-3">
-                            <div class="form-group">
-                                <label>Spalte</label>
-                                <input class="form-control" type="number" v-model="selectedOutput.col"/>
-                            </div>
+                            <label class="form-label" for="col">Spalte</label>
+                            <input id="col" class="form-control" type="number" min="1"
+                                   v-model="selectedOutput.col"/>
                         </div>
                         <div class="col-md-3" v-if="selectedOutput.hasRows">
-                            <div class="form-group">
-                                <label>Zeile</label>
-                                <input class="form-control" type="number" v-model="selectedOutput.row"/>
-                            </div>
+                            <label class="form-label" for="row">Zeile</label>
+                            <input id="row" class="form-control" type="number" min="1"
+                                   v-model="selectedOutput.row"/>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-12 mt-3">
-                            <button class="btn btn-primary me-2"
-                                    @click="getOutput">
-                                <span class="fa" :class="selectedOutput.icon"></span>
-                                Erstellen
-                            </button>
+                    <div class="mt-4 d-flex flex-wrap align-items-center gap-3">
+                        <button class="btn btn-primary" @click="getOutput">
+                            <i class="fa-solid fa-print me-2" aria-hidden="true"></i>Erstellen
+                        </button>
+                        <span class="text-muted small">{{ selectedOutput.title }}</span>
+                    </div>
+                    <div v-if="selectedOutput.colorWarning" class="alert alert-warning mt-4 mb-0 d-flex align-items-center gap-3">
+                        <div>
+                            <strong>Bitte beachte:</strong>
+                            Dieses Etikett solltest du auf einen Vordruck in der korrekten Farbe drucken!
                         </div>
-                    </div>
-                    <div v-if="selectedOutput.colorWarning" class="alert bg-light mt-3">
-                        <b>Bitte beachte:</b>
-                        Dieses Etikett solltest du auf einen Vordruck in der korrekten Farbe drucken!
-                        <div style="height: 2em;" :style="{backgroundColor: '#'+signature.color}"></div>
+                        <div class="label-preview flex-shrink-0"
+                             :style="{backgroundColor: '#' + signature.color, width: '2.5rem', height: '2.5rem'}"></div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-
-        <!-- Footer-->
-        <footer class="footer text-center">
-            <div class="container">
-                <div class="row">
-                    <!-- Footer Location-->
-                    <div class="col-lg-4 mb-5 mb-lg-0">
-                        <h4 class="text-uppercase mb-4">Autor</h4>
-                        <p class="lead mb-0">
-                            Pfr. Christoph Fischer
-                            <br/>
-                            Buchenstr. 29<br/>
-                            71126 Gäufelden
-                        </p>
-                    </div>
-                    <!-- Footer Social Icons-->
-                    <div class="col-lg-4 mb-5 mb-lg-0">
-                        <h4 class="text-uppercase mb-4">pfarr.tools im Web</h4>
-                        <a class="btn btn-outline-light btn-social mx-1" href="https://pfarr.tools"><i
-                            class="fa fa-fw fa-globe"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1" href="https://www.codeberg.org/pfarr.tools"><i
-                            class="fa fa-fw fa-code"></i></a>
-                    </div>
-                    <!-- Footer About Text-->
-                    <div class="col-lg-4">
-                        <h4 class="text-uppercase mb-4">Über pfarr.tools</h4>
-                        <p class="lead mb-0">
-                            Die Aktenplansuche ist ein Angebot der <a href="https://pfarr.tools">pfarr.tools</a>. Sie
-                            steht unter der <a href="https://www.gnu.org/licenses/gpl-3.0.de.html">GPL 3.0-Lizenz</a>.
-                            Der Quellcode dazu steht
-                            <a href="https://www.codeberg.org/pfarr.tools/aktenplan/">auf Codeberg</a> zur Verfügung.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!-- Copyright Section-->
-        <div class="copyright py-4 text-center text-white">
-            <div class="container"><small>Copyright &copy; Christoph Fischer 2024</small></div>
+            <!-- Index- und Exportdienste bleiben im HTML, sind aber visuell ausgeblendet. -->
+            <nav class="visually-hidden-focusable crawler-links" aria-label="Weitere Zugänge">
+                <a href="/az">Hierarchischer Gesamtindex</a>
+                <a href="/aktenplan.md">Vollständiger Aktenplan als Markdown</a>
+                <a href="/llms.txt">Dokumentation für KI-Suche</a>
+            </nav>
         </div>
     </AppLayout>
 </template>
-
-<style scoped>
-
-</style>

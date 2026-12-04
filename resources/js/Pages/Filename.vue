@@ -1,53 +1,72 @@
 <template>
     <AppLayout title="Wie soll meine Datei heißen?">
-        <section class="page-section my-5" id="queryForm">
-            <div class="container">
-                <!-- Contact Section Form-->
-                <div class="row justify-content-center">
-                    <div class="mb-3"><small>
-                        <Link href="/">Zurück zur Suche</Link>
-                    </small></div>
-                    <h1>Wie soll meine Datei heißen?</h1>
-                    <div class="fst-italic fs-3">{{ proposedName }}</div>
+        <div class="d-flex flex-column gap-4">
+            <header>
+                <Link class="app-back-link text-decoration-none" href="/">
+                    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>Zurück zur Suche
+                </Link>
+                <p class="app-eyebrow mt-4 mb-2">Dateibenennung</p>
+                <h1 class="h2 mb-3">Wie soll meine Datei heißen?</h1>
+                <div class="app-card">
+                    <div class="card-body py-3">
+                        <span class="text-muted small d-block mb-1">Vorschlag</span>
+                        <span class="fs-5 fw-semibold text-break">{{ proposedName }}</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="title">Aktenzeichen</label>
-                    <sign-select v-model="sign" v-if="!signature" />
-                    <input v-else class="form-control" :value="signature.sign+' '+signature.title" disabled />
-                </div>
-                <div class="form-group">
-                    <label for="person">Bezieht sich die Datei auf eine Person oder eine Organisation?</label>
-                    <input class="form-control" name="person" v-model="person" placeholder="z.B. Fischer, Christoph; oder Lutherschule" />
-                </div>
-                <div class="form-group">
-                    <label for="date">Bezieht sich die Datei auf ein bestimmtes Datum?</label>
-                    <input class="form-control" name="date" v-model="date" placeholder="01.01.2025, oder 12.2024, oder Q3.2024" />
-                </div>
-                <div class="form-group">
-                    <label for="time">Bezieht sich die Datei auf eine bestimmte Uhrzeit?</label>
-                    <input class="form-control" name="time" v-model="time" placeholder="09:30, oder 10:15, ..." />
-                </div>
-                <div class="form-group">
-                    <label for="date2">Bezieht sich die Datei auf eine ganze Zeitspanne? Dann gib hier das Enddatum ein</label>
-                    <input class="form-control" name="date2" v-model="date2" placeholder="01.01.2025, oder 12.2024, oder Q3.2024" />
-                </div>
-                <div class="form-group">
-                    <label for="title">Beschreibung des Dateiinhalts</label>
-                    <input class="form-control" name="title" v-model="title" placeholder="z.B. Rechnung" />
-                </div>
-                <div class="form-group">
-                    <label for="extension">Dateityp</label>
-                    <select class="form-control" name="extension" v-model="extension">
-                        <option value="pdf">PDF-Dokument</option>
-                        <option value="docx">Word-Dokument</option>
-                        <option value="xlsx">Excel-Tabelle</option>
-                        <option value="pptx">PowerPoint-Präsentation</option>
-                        <option value="jpg">Bild</option>
-                    </select>
-                </div>
-            </div>
-        </section>
+            </header>
 
+            <section class="app-card" aria-labelledby="aktenplan-filename-form">
+                <div class="card-header" id="aktenplan-filename-form">Angaben zur Datei</div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="title">Aktenzeichen</label>
+                            <sign-select v-model="sign" v-if="!signature"/>
+                            <input v-else id="title" class="form-control"
+                                   :value="signature.sign + ' ' + signature.title" disabled/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="person">Person oder Organisation</label>
+                            <input class="form-control" id="person" name="person" v-model="person"
+                                   placeholder="z. B. Fischer, Christoph; oder Lutherschule"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="extension">Dateityp</label>
+                            <select class="form-select" id="extension" name="extension" v-model="extension">
+                                <option value="pdf">PDF-Dokument</option>
+                                <option value="docx">Word-Dokument</option>
+                                <option value="xlsx">Excel-Tabelle</option>
+                                <option value="pptx">PowerPoint-Präsentation</option>
+                                <option value="jpg">Bild</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="date">Datum</label>
+                            <input class="form-control" id="date" name="date" v-model="date"
+                                   placeholder="01.01.2025 oder 12.2024"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="time">Uhrzeit</label>
+                            <input class="form-control" id="time" name="time" v-model="time"
+                                   placeholder="09:30 oder 10:15"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="date2">Enddatum (Zeitspanne)</label>
+                            <input class="form-control" id="date2" name="date2" v-model="date2"
+                                   placeholder="01.01.2025 oder Q3.2024"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="description">Beschreibung des Dateiinhalts</label>
+                            <input class="form-control" id="description" name="title" v-model="title"
+                                   placeholder="z. B. Rechnung"/>
+                        </div>
+                    </div>
+                    <p class="form-text mb-0 mt-3">
+                        Der Vorschlag passt sich automatisch an deine Eingaben an.
+                    </p>
+                </div>
+            </section>
+        </div>
     </AppLayout>
 </template>
 
@@ -64,7 +83,6 @@ export default {
     components: {SignSelect, Link, Hierarchy, FolderPath, AppLayout},
     computed: {
         proposedName() {
-            let n = '';
             let p = [];
             p = [];
             if (this.date) p.push(this.formatDate(this.date));
@@ -103,19 +121,10 @@ export default {
             if (null === compare) return d;
             let result = [];
             for (let i=0;i<d.length;i=i+2) {
-                console.log('chunk', i, d.substring(i, i+2), compare.substring(i, i+2))
                 if (d.substring(i, i+2) != compare.substring(i, i+2)) result.push(d.substring(i, i+2));
             }
-            console.log('result', d, compare, result)
             return result.join('');
         }
     }
 }
 </script>
-
-
-<style scoped>
-    .form-group {
-        margin-top: 1em;
-    }
-</style>

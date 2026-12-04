@@ -41,128 +41,97 @@ export default {
     },
     methods: {
         query: debounce((component, e) => {
-            axios.get(route('api.query', {query: component.queryString }))
+            axios.get(route('api.query', {query: component.queryString}))
                 .then(response => {
                     component.results = response.data;
                 });
         }, 500),
+        openResult(result) {
+            this.$inertia.get(route('signature.show', {
+                sign: result.sign,
+                query: this.queryString,
+            }));
+        },
     }
 }
 </script>
 
 <template>
-    <AppLayout title="Willkommen">
-        <section class="page-section my-5" id="queryForm">
-            <div class="container">
-                <!-- Contact Section Form-->
-                <div class="row justify-content-center">
-                    <div class="col-lg-8 col-xl-7">
-                        <div class="form-floating mb-3">
-                            <input class="form-control" id="query" @input="query(component, $event)"
-                                   placeholder="Deine Suche" autofocus required v-model="queryString"/>
-                            <label for="email">Suche im Aktenplan</label>
-                        </div>
-                        <div class="text-xs text-muted">
-                            <a href="/datei">Wie soll meine Datei heißen?</a>
-                        </div>
-                        <div class="mt-2 text-xs text-muted">
-                            <a href="/az">Aktenplan-Index</a> ·
-                            <a href="/search">Suchseite ohne JavaScript</a> ·
-                            <a href="/aktenplan.md">Aktenplan als Markdown</a> ·
-                            <a href="/llms.txt">llms.txt</a>
-                        </div>
-                    </div>
-                </div>
-                <div v-if="null !== results" class="row justify-content-center mt-4">
-                        <div class="col-lg-8 col-xl-7">
-                            <div v-if="results.length == 0">
-                                Keine Ergebnisse gefunden.
-                            </div>
-                            <table v-else class="table table-hover table-striped table-results">
-                                <tbody>
-                                <tr v-for="result in results" @click="$inertia.get(route('signature.show', {sign: result.sign, query: queryString}))">
-                                    <td class="fw-bold">{{ result.sign }}</td>
-                                    <td>
-                                        {{ result.title }}
-                                        <small v-if="result.old_signatures.length > 0" class="text-muted">
-                                            <div v-for="oldSignature in result.old_signatures">
-                                                <div v-if="oldSignature.title.toLowerCase().includes(queryString.toLowerCase()) || oldSignature.sign.includes(queryString)">Altes AZ: {{ oldSignature.sign }} {{ oldSignature.title }}</div>
-                                            </div>
-                                        </small>
-                                        <small v-if="result.keywords.length > 0" class="text-muted">
-                                            <div v-for="keyword in result.keywords">
-                                                <div v-if="keyword.title.toLowerCase().includes(queryString.toLowerCase())"><span class="fa fa-tag"></span>  {{ keyword.title }}</div>
-                                            </div>
-                                        </small>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                </div>
+    <AppLayout title="Aktenplansuche">
+        <section class="app-hero" aria-labelledby="aktenplan-welcome-title">
+            <p class="app-eyebrow mb-2">Aus der Praxis. Für die Praxis.</p>
+            <h1 id="aktenplan-welcome-title" class="h2 mb-2">Aktenplansuche</h1>
+            <p class="mb-4">Den Aktenplan der Evangelischen Landeskirche in Württemberg durchsuchen und Aktenzeichen finden.</p>
+            <label for="query" class="form-label">Aktenzeichen, Bezeichnung oder Stichwort</label>
+            <div class="input-group input-group-lg">
+                <span class="input-group-text"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+                <input class="form-control" id="query" type="search" autofocus required
+                       placeholder="z. B. Haushaltsplan" v-model="queryString" @input="query(component, $event)"/>
+            </div>
+            <div class="form-text mt-2">
+                Die Suche reagiert schon während der Eingabe.
             </div>
         </section>
 
-
-
-        <!-- Footer-->
-        <footer class="footer text-center">
-            <div class="container">
-                <div class="row">
-                    <!-- Footer Location-->
-                    <div class="col-lg-4 mb-5 mb-lg-0">
-                        <h4 class="text-uppercase mb-4">Autor</h4>
-                        <p class="lead mb-0">
-                            Pfr. Christoph Fischer
-                            <br/>
-                            Buchenstr. 29<br/>
-                            71126 Gäufelden
-                        </p>
-                    </div>
-                    <!-- Footer Social Icons-->
-                    <div class="col-lg-4 mb-5 mb-lg-0">
-                        <h4 class="text-uppercase mb-4">pfarr.tools im Web</h4>
-                        <a class="btn btn-outline-light btn-social mx-1" href="https://pfarr.tools"><i
-                            class="fa fa-fw fa-globe"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1" href="https://www.codeberg.org/pfarr.tools"><i
-                            class="fa fa-fw fa-code"></i></a>
-                    </div>
-                    <!-- Footer About Text-->
-                    <div class="col-lg-4">
-                        <h4 class="text-uppercase mb-4">Über pfarr.tools</h4>
-                        <p class="lead mb-0">
-                            Die Aktenplansuche ist ein Angebot der <a href="https://pfarr.tools">pfarr.tools</a>. Sie
-                            steht unter der <a href="https://www.gnu.org/licenses/gpl-3.0.de.html">GPL 3.0-Lizenz</a>.
-                            Der Quellcode dazu steht
-                            <a href="https://www.codeberg.org/pfarr.tools/aktenplan/">auf Codeberg</a> zur Verfügung.
-                        </p>
-                    </div>
-                </div>
+        <section class="app-card mt-4" v-if="results !== null" aria-labelledby="aktenplan-results-title">
+            <div class="card-header d-flex justify-content-between align-items-center gap-2">
+                <span id="aktenplan-results-title">Suchergebnisse</span>
+                <span class="badge text-bg-secondary fw-normal">{{ results.length }} Treffer</span>
             </div>
-        </footer>
-        <!-- Copyright Section-->
-        <div class="copyright py-4 text-center text-white">
-            <div class="container"><small>Copyright &copy; Christoph Fischer 2024</small></div>
-        </div>
+            <div v-if="results.length === 0" class="card-body py-5 text-center text-muted">
+                Keine Ergebnisse gefunden.
+            </div>
+            <div v-else class="table-responsive">
+                <table class="table table-hover result-table mb-0">
+                    <tbody>
+                    <tr v-for="result in results" :key="result.sign" tabindex="0" role="link"
+                        @click="openResult(result)" @keydown.enter.prevent="openResult(result)">
+                        <td class="fw-bold text-nowrap">{{ result.sign }}</td>
+                        <td>
+                            <span class="fw-semibold">{{ result.title }}</span>
+                            <template v-if="result.old_signatures.length > 0">
+                                <div v-for="oldSignature in result.old_signatures" :key="oldSignature.sign"
+                                     v-show="oldSignature.title.toLowerCase().includes(queryString.toLowerCase()) || oldSignature.sign.includes(queryString)"
+                                     class="small text-muted mt-1">
+                                    Altes AZ: {{ oldSignature.sign }} {{ oldSignature.title }}
+                                </div>
+                            </template>
+                            <template v-if="result.keywords.length > 0">
+                                <div v-for="keyword in result.keywords" :key="keyword.title"
+                                     v-show="keyword.title.toLowerCase().includes(queryString.toLowerCase())"
+                                     class="small text-muted mt-1">
+                                    <i class="fa-solid fa-tag me-1" aria-hidden="true"></i>{{ keyword.title }}
+                                </div>
+                            </template>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
+        <section class="app-card mt-4" v-else aria-labelledby="aktenplan-tools-title">
+            <div class="card-header" id="aktenplan-tools-title">Weitere Werkzeuge</div>
+            <div class="card-body d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-primary" href="/datei">
+                    <i class="fa-solid fa-file me-2" aria-hidden="true"></i>Wie soll meine Datei heißen?
+                </a>
+            </div>
+        </section>
 
+        <!-- Index- und Exportdienste bleiben im HTML, sind aber visuell ausgeblendet. -->
+        <nav class="visually-hidden-focusable crawler-links mt-3" aria-label="Zugänge zum Aktenplan">
+            <a href="/search">Suchseite ohne JavaScript</a>
+            <a href="/az">Hierarchischer Aktenplan-Index</a>
+            <a href="/aktenplan.md">Vollständiger Aktenplan als Markdown</a>
+            <a href="/llms.txt">Dokumentation für KI-gestützte Suche</a>
+        </nav>
     </AppLayout>
-
 </template>
 
 <style scoped>
-.bg-dots-darker {
-    background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.22676 0C1.91374 0 2.45351 0.539773 2.45351 1.22676C2.45351 1.91374 1.91374 2.45351 1.22676 2.45351C0.539773 2.45351 0 1.91374 0 1.22676C0 0.539773 0.539773 0 1.22676 0Z' fill='rgba(0,0,0,0.07)'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme: dark) {
-    .dark\:bg-dots-lighter {
-        background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.22676 0C1.91374 0 2.45351 0.539773 2.45351 1.22676C2.45351 1.91374 1.91374 2.45351 1.22676 2.45351C0.539773 2.45351 0 1.91374 0 1.22676C0 0.539773 0.539773 0 1.22676 0Z' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E");
-    }
-}
-
-.table-results tr:hover{
+.result-table tr:hover,
+.result-table tr:focus-visible {
     cursor: pointer;
 }
-
 </style>

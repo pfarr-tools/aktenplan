@@ -210,6 +210,9 @@ class AktenplanTest extends TestCase
         $response->assertJsonPath('0.sign', '1.2.3');
         $response->assertJsonPath('0.title', 'Haushaltsplan');
         $response->assertJsonPath('0.keywords.0.title', 'Softwarelizenzen');
+
+        // The dropdown asks for a small, bounded result set.
+        $this->get('/api/query/1?limit=2')->assertJsonCount(2);
     }
 
     public function test_single_signature_markdown_contains_all_fachliche_informationen(): void
@@ -349,6 +352,7 @@ class AktenplanTest extends TestCase
         $response->assertSee('href="'.url('/aktenplan.md').'"', false);
         $response->assertSee('href="'.url('/llms.txt').'"', false);
         $response->assertSee('href="'.url('/llms-full.txt').'"', false);
+        $response->assertSee('visually-hidden-focusable crawler-links', false);
         $response->assertSee('data-page', false);
     }
 
@@ -359,5 +363,6 @@ class AktenplanTest extends TestCase
         $this->assertStringContainsString('href="/az"', $source);
         $this->assertStringContainsString('href="/llms.txt"', $source);
         $this->assertStringContainsString('href="/search"', $source);
+        $this->assertStringContainsString('visually-hidden-focusable crawler-links', $source);
     }
 }
