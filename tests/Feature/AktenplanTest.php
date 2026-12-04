@@ -22,6 +22,11 @@ class AktenplanTest extends TestCase
             'sign' => '1.2.3',
             'title' => 'Haushaltsplan',
             'folder_path' => '1 Kirche\\1.2 Bezirk\\1.2.3 Haushaltsplan',
+            'prescribed_records' => "Aktenführung\nZweite Vorgabe",
+            'formation_keywords' => 'Haushaltsplan (Kirchenbezirk)',
+            'structure_proposal' => 'Vorschlag: nach Jahr gliedern',
+            'filing_help' => 'Bitte mit Belegkartensatz ablegen',
+            'cross_references' => 'Besetzung von Pfarrstellen s. 1.2',
         ]);
         Signature::create(['sign' => '2', 'title' => 'Finanzen', 'folder_path' => '2 Finanzen']);
 
@@ -54,6 +59,14 @@ class AktenplanTest extends TestCase
         $response->assertSee('Übergeordnetes Aktenzeichen', false);
         $response->assertSee('Quelle und Versionsstand', false);
         $response->assertSee('Redaktioneller Hinweis', false);
+        $response->assertSee('Vorgegebene Akten', false);
+        $response->assertSee('Aktenführung', false);
+        $response->assertSee('Stichworte zur Aktenbildung', false);
+        $response->assertSee('Haushaltsplan (Kirchenbezirk)', false);
+        $response->assertSee('Strukturvorschlag', false);
+        $response->assertSee('Hilfestellung bei der Anlage', false);
+        $response->assertSee('Querverweise', false);
+        $response->assertSee('Besetzung von Pfarrstellen s. 1.2', false);
         $response->assertSee('/az/1.2', false);
         $response->assertSee('rel="canonical"', false);
         $response->assertSee('BreadcrumbList', false);
@@ -193,6 +206,12 @@ class AktenplanTest extends TestCase
         $this->assertStringContainsString('# 1.2.3 Haushaltsplan', $markdown);
         $this->assertStringContainsString('Softwarelizenzen', $markdown);
         $this->assertStringContainsString('Haushaltsplan (alt)', $markdown);
+        $this->assertStringContainsString('## Vorgegebene Akten', $markdown);
+        $this->assertStringContainsString('- Zweite Vorgabe', $markdown);
+        $this->assertStringContainsString('## Stichworte zur Aktenbildung', $markdown);
+        $this->assertStringContainsString('## Strukturvorschlag', $markdown);
+        $this->assertStringContainsString('## Hilfestellung bei der Anlage', $markdown);
+        $this->assertStringContainsString('## Querverweise', $markdown);
         $this->assertStringContainsString('1.2.3 Haushaltsplan', $markdown);
         $this->assertStringContainsString(url('/az/1.2'), $markdown);
         $this->assertStringContainsString(url('/az/1.2.3'), $markdown);
@@ -211,6 +230,13 @@ class AktenplanTest extends TestCase
         $response->assertJsonPath('ancestors.0.sign', '1');
         $response->assertJsonPath('keywords.0', 'Softwarelizenzen');
         $response->assertJsonPath('old_signatures.0.sign', '1.2.03');
+        $response->assertJsonPath('prescribed_records', "Aktenführung\nZweite Vorgabe");
+        $response->assertJsonPath('formation_keywords', 'Haushaltsplan (Kirchenbezirk)');
+        $response->assertJsonPath('structure_proposal', 'Vorschlag: nach Jahr gliedern');
+        $response->assertJsonPath('filing_help', 'Bitte mit Belegkartensatz ablegen');
+        $response->assertJsonPath('cross_references', 'Besetzung von Pfarrstellen s. 1.2');
+        $response->assertJsonPath('official_sections.0.label', 'Vorgegebene Akten');
+        $response->assertJsonPath('official_sections.0.lines.1', 'Zweite Vorgabe');
         $response->assertJsonPath('url', url('/az/1.2.3'));
         $response->assertJsonPath('source', config('aktenplan.source'));
         $response->assertJsonPath('version', config('aktenplan.version'));

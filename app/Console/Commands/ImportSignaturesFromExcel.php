@@ -90,6 +90,20 @@ class ImportSignaturesFromExcel extends Command
         return $this->folders[$sign];
     }
 
+    /**
+     * Normalise a workbook cell into a nullable, trimmed UTF-8 string.
+     */
+    protected function cleanCell($value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $text = trim(str_replace(["\r\n", "\r"], "\n", (string) $value));
+
+        return $text === '' ? null : $text;
+    }
+
     function humanReadableFileSize($filePath)
     {
         $bytes = File::size($filePath); // Get file size in bytes
@@ -134,13 +148,47 @@ class ImportSignaturesFromExcel extends Command
             if ($sheet->getCell('B'.$row)->getValue() != '') {
                 $sign = str_replace('°', '', $sheet->getCell('B' . $row)->getValue());
                 $title = $sheet->getCell('C' . $row)->getValue();
-                Signature::create(['sign' => $sign, 'title' => $title, 'folder_path' => $this->getFolder($sign)]);
+                Signature::create([
+                    'sign' => $sign,
+                    'title' => $title,
+                    'folder_path' => $this->getFolder($sign),
+                    'prescribed_records' => $this->cleanCell($sheet->getCell('G'.$row)->getValue()),
+                    'formation_keywords' => $this->cleanCell($sheet->getCell('H'.$row)->getValue()),
+                    'structure_proposal' => $this->cleanCell($sheet->getCell('I'.$row)->getValue()),
+                    'filing_help' => $this->cleanCell($sheet->getCell('J'.$row)->getValue()),
+                ]);
                 $signatures[$sign] = $title;
             }
         });
 
         $this->line('');
         $this->line(Signature::count().' signatures imported');
+        $this->output->newLine(2);
+
+        // Step 1b: Querverweise (VERWEISE) aus dem Gesamtplan übernehmen
+        $sheet = $reader->getSheetByName('APl_neu_gesamt');
+        $maxRow = $sheet->getHighestRow('B');
+        $references = 0;
+
+        $this->withProgressBar(range(2, $maxRow), function ($row) use ($sheet, &$references) {
+            $rawSign = $sheet->getCell('B'.$row)->getValue();
+            $rawReferences = $this->cleanCell($sheet->getCell('L'.$row)->getValue());
+            $crossReferences = $rawReferences === null ? null : str_replace('°', '', $rawReferences);
+
+            if (($rawSign === null || trim((string) $rawSign) === '') || $crossReferences === null) {
+                return;
+            }
+
+            $sign = str_replace('°', '', trim((string) $rawSign));
+            if ($sign === '') {
+                return;
+            }
+
+            $references += Signature::where('sign', $sign)->update(['cross_references' => $crossReferences]);
+        });
+
+        $this->line('');
+        $this->line($references.' cross-reference lists imported');
         $this->output->newLine(2);
 
         // Step 2: Read old signatures

@@ -179,7 +179,11 @@ class AktenplanService
 
         // Any further content column added to the plan in the future is
         // included automatically instead of being silently omitted.
-        $internal = ['id', 'sign', 'title', 'folder_path', 'created_at', 'updated_at'];
+        $internal = [
+            'id', 'sign', 'title', 'folder_path', 'created_at', 'updated_at',
+            'prescribed_records', 'formation_keywords', 'structure_proposal',
+            'filing_help', 'cross_references',
+        ];
         $additional = [];
         foreach ($signature->getAttributes() as $key => $value) {
             if (in_array($key, $internal, true) || $value === null || $value === '') {
@@ -189,6 +193,20 @@ class AktenplanService
                 'label' => ucfirst(str_replace(['_', '-'], ' ', $key)),
                 'value' => (string) $value,
             ];
+        }
+
+        $officialSections = [];
+        foreach ([
+            'Vorgegebene Akten' => $signature->prescribed_records,
+            'Stichworte zur Aktenbildung' => $signature->formation_keywords,
+            'Strukturvorschlag' => $signature->structure_proposal,
+            'Hilfestellung bei der Anlage' => $signature->filing_help,
+            'Querverweise' => $signature->cross_references,
+        ] as $label => $value) {
+            $entries = $this->lines($value);
+            if ($entries) {
+                $officialSections[] = ['label' => $label, 'lines' => $entries];
+            }
         }
 
         return [
@@ -207,6 +225,12 @@ class AktenplanService
                 'title' => $old->title,
                 'folder_path' => $old->folder_path,
             ])->all(),
+            'prescribed_records' => $signature->prescribed_records,
+            'formation_keywords' => $signature->formation_keywords,
+            'structure_proposal' => $signature->structure_proposal,
+            'filing_help' => $signature->filing_help,
+            'cross_references' => $signature->cross_references,
+            'official_sections' => $officialSections,
             'additional_attributes' => $additional,
             'editorial_note' => 'Strukturierung, Navigation und Erläuterungen dieser Ausgabe stammen von der Aktenplansuche und sind nicht Teil des offiziellen Aktenplans.',
             'source' => $this->source(),
@@ -484,6 +508,23 @@ class AktenplanService
     }
 
     /**
+     * Split an official multi-line field into individual entries.
+     *
+     * @return array<int, string>
+     */
+    public function lines(?string $value): array
+    {
+        if (! $value) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            array_map('trim', preg_split('/\R/u', $value) ?: []),
+            fn (string $line) => $line !== ''
+        ));
+    }
+
+    /**
      * Escape a value for use in Markdown text.
      */
     protected function mdText(string $value): string
@@ -544,6 +585,15 @@ class AktenplanService
             $lines[] = $sub.' Ablagepfad';
             $lines[] = '';
             $lines[] = $this->mdText($data['folder_path']);
+        }
+
+        foreach ($data['official_sections'] as $section) {
+            $lines[] = '';
+            $lines[] = $sub.' '.$section['label'];
+            $lines[] = '';
+            foreach ($section['lines'] as $entry) {
+                $lines[] = '- '.$this->mdText($entry);
+            }
         }
 
         if ($data['additional_attributes']) {

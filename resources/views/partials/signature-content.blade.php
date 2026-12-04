@@ -62,6 +62,17 @@
             </dl>
         </section>
 
+        @foreach($data['official_sections'] as $section)
+            <section aria-labelledby="aktenplan-ssr-official-{{ $loop->index }}">
+                <h2 id="aktenplan-ssr-official-{{ $loop->index }}">{{ $section['label'] }}</h2>
+                <ul>
+                    @foreach($section['lines'] as $entry)
+                        <li>{{ $entry }}</li>
+                    @endforeach
+                </ul>
+            </section>
+        @endforeach
+
         @if(count($data['keywords']) > 0)
             <section aria-labelledby="aktenplan-ssr-keywords">
                 <h2 id="aktenplan-ssr-keywords">Stichworte</h2>
