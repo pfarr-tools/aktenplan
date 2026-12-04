@@ -281,6 +281,21 @@ class AktenplanTest extends TestCase
         $this->assertStringContainsString('1.2.3 Haushaltsplan', $llmsFull->getContent());
     }
 
+    public function test_public_read_endpoints_do_not_start_a_session(): void
+    {
+        $uris = [
+            '/az/1.2.3', '/az', '/search?q=Haushaltsplan', '/search.json?q=Haushaltsplan',
+            '/az/1.2.3.md', '/az/1.2.3.json', '/az/1.2.3/subtree.md', '/aktenplan.md',
+            '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt',
+        ];
+
+        foreach ($uris as $uri) {
+            $response = $this->get($uri);
+            $response->assertOk();
+            $this->assertFalse($response->headers->has('Set-Cookie'), $uri.' set a cookie');
+        }
+    }
+
     public function test_llms_documentation_lists_all_endpoints(): void
     {
         $response = $this->get('/llms.txt');

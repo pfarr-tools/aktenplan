@@ -44,7 +44,11 @@ Route::get('/', function () {
  * Alle Endpoints werden aus derselben Datenbasis erzeugt und mit
  * Revalidierungs-Headers ausgeliefert (siehe CachePublicResponses).
  */
-Route::middleware('cache.public')->group(function () {
+Route::middleware('cache.public')->withoutMiddleware([
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+])->group(function () {
     Route::get('/az', [AktenplanController::class, 'index'])->name('az.index');
     Route::get('/az/{sign}/subtree.md', [AktenplanController::class, 'subtreeMarkdown'])
         ->where('sign', '[^/]*?')->name('signature.subtree');
