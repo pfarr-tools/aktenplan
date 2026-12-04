@@ -324,6 +324,21 @@ class AktenplanTest extends TestCase
         $this->withHeader('If-None-Match', $etag)->get('/az/1.2.3.json')->assertOk();
     }
 
+    public function test_homepage_has_crawlable_links_without_javascript(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('<main', false);
+        $response->assertSee('<form method="GET" action="'.url('/search').'"', false);
+        $response->assertSee('name="q"', false);
+        $response->assertSee('href="'.url('/az').'"', false);
+        $response->assertSee('href="'.url('/aktenplan.md').'"', false);
+        $response->assertSee('href="'.url('/llms.txt').'"', false);
+        $response->assertSee('href="'.url('/llms-full.txt').'"', false);
+        $response->assertSee('data-page', false);
+    }
+
     public function test_homepage_links_to_index_and_llms_txt(): void
     {
         $source = file_get_contents(resource_path('js/Pages/Welcome.vue'));

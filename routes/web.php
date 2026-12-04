@@ -35,7 +35,11 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome');
+    return Inertia::render('Welcome')->withViewData([
+        'pageTitle' => 'Aktenplansuche – '.config('aktenplan.publisher'),
+        'pageDescription' => config('aktenplan.description'),
+        'ssrHtml' => view('partials.welcome-content')->render(),
+    ]);
 });
 
 
