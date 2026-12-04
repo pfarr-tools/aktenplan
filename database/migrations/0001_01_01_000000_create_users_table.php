@@ -22,6 +22,11 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Sessions are still used for upload progress. There is no user
  * authentication in this application, so no user table is needed.
+ *
+ * The historical filename is intentionally kept: existing databases already
+ * recorded this migration as run, and renaming it would make Laravel try to
+ * recreate the sessions table. Fresh installations only get the sessions
+ * table from here.
  */
 return new class extends Migration
 {
