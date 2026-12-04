@@ -25,18 +25,6 @@ x-app: &app
     CACHE_STORE: database
     SESSION_DRIVER: database
     QUEUE_CONNECTION: database
-    MAIL_MAILER: smtp
-    MAIL_HOST: mailpit
-    MAIL_PORT: 1025
-    BROADCAST_DRIVER: pusher
-    PUSHER_APP_ID: ${PUSHER_APP_ID:-aktenplan}
-    PUSHER_APP_KEY: ${PUSHER_APP_KEY:-aktenplan-local}
-    PUSHER_APP_SECRET: ${PUSHER_APP_SECRET:-aktenplan-local-secret}
-    PUSHER_HOST: soketi
-    PUSHER_CLIENT_HOST: ${VITE_HOST:-localhost}
-    PUSHER_PORT: 6001
-    PUSHER_CLIENT_PORT: ${FORWARD_WEBSOCKET_PORT:-6001}
-    PUSHER_SCHEME: http
   volumes:
     - .:/var/www/html
     - vendor:/var/www/html/vendor
@@ -122,24 +110,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
-    networks: [aktenplan]
-
-  soketi:
-    image: quay.io/soketi/soketi:1.6-16-debian
-    restart: unless-stopped
-    environment:
-      SOKETI_DEFAULT_APP_ID: ${PUSHER_APP_ID:-aktenplan}
-      SOKETI_DEFAULT_APP_KEY: ${PUSHER_APP_KEY:-aktenplan-local}
-      SOKETI_DEFAULT_APP_SECRET: ${PUSHER_APP_SECRET:-aktenplan-local-secret}
-    ports:
-      - "${FORWARD_WEBSOCKET_PORT:-6001}:6001"
-    networks: [aktenplan]
-
-  mailpit:
-    image: axllent/mailpit:latest
-    restart: unless-stopped
-    ports:
-      - "${FORWARD_MAILPIT_PORT:-8025}:8025"
     networks: [aktenplan]
 
 networks:

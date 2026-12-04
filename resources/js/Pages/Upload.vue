@@ -9,29 +9,26 @@
                     <div class="upload-container" v-if="!uploading">
                         <div class="drop-target" :key="dragging" :class="{dragging: dragging}">
                             <input class="form-control-file"
-                                   type="file" :name="name" @change="onFileChange" :multiple="multi"
+                                   type="file" accept=".xlsx,.xlsm,.xls,.csv,.txt" @change="onFileChange"
                                    @dragenter="dragEnter" @dragleave="dragLeave" @drop="drop"/>
-                            Hier klicken oder {{ multi ? 'Dateien' : 'Datei' }} hierher ziehen... {{ helpText || '' }}
+                            Hier klicken oder Datei hierher ziehen
                         </div>
                     </div>
                     <div v-if="uploading">
-                        <p v-if="uploadProgress < 100">Datei wird hochgeladen (#{{ uploadId }}): {{
+                        <p v-if="!processingStarted">Datei wird hochgeladen (#{{ uploadId }}): {{
                                 uploadProgress
                             }}%</p>
-                        <progress v-if="uploadProgress < 100" :value="uploadProgress" max="100"></progress>
-                        <div v-else-if="status || done">
+                        <progress v-if="!processingStarted" :value="uploadProgress" max="100"></progress>
+                        <div v-else>
                             <ul class="done">
                                 <li v-for="pastLine in pastLines">{{ pastLine }}</li>
                             </ul>
-                            <p>{{ status }}
+                            <p>{{ status || (done ? 'Verarbeitung abgeschlossen.' : 'Upload abgeschlossen; Verarbeitung läuft...') }}
                                 <progress v-if="messageProgress" :value="messageProgress" max="100"></progress>
                             </p>
                         </div>
-                        <div v-else>
-                            <p v-if="(!done) && (!status) && (!pastLines.length)"><b>Warte auf Rückmeldung vom Server...</b><br/>Das
-                                kann durchaus etwas dauern. Bearbeitungszeiten von 1-2 Minuten sind normal.</p>
-                        </div>
                     </div>
+                    <p v-if="errorMessage" class="upload-error" role="alert">{{ errorMessage }}</p>
                 </div>
             </div>
         </section>
@@ -40,20 +37,67 @@
 
 <script setup>
 import axios from 'axios'
-import {v4 as uuidv4} from 'uuid'
-import {ref} from 'vue'
+import {onUnmounted, ref} from 'vue'
 import AppLayout from "@/Layouts/AppLayout.vue";
+
+const props = defineProps({
+    uploadId: { type: String, required: true },
+    uploadUrl: { type: String, required: true },
+    statusUrl: { type: String, required: true },
+})
+
+const POLL_INTERVAL = 750
 
 let pastLines = ref([])
 let status = ref('')
-let uploadId = uuidv4()
 let uploading = ref(false)
 let uploadProgress = ref(0)
 let messageProgress = ref(null)
 let dragging = ref(false)
 let done = ref(false)
+let processingStarted = ref(false)
+let errorMessage = ref('')
+
+let polling = false
+let pollHandle = null
+
+const stopPolling = () => {
+    polling = false
+    if (pollHandle) {
+        clearTimeout(pollHandle)
+        pollHandle = null
+    }
+}
+
+const applyProgress = (data) => {
+    const lines = data.lines ?? []
+    if (lines.length || data.status) processingStarted.value = true
+
+    pastLines.value = lines
+    status.value = data.status ?? ''
+    const match = status.value.match(/(\d{1,3})%/)
+    messageProgress.value = match ? parseInt(match[1], 10) : null
+    done.value = !!data.done
+    if (data.error) errorMessage.value = data.error
+}
+
+const pollStatus = async () => {
+    if (!polling) return
+    try {
+        const {data} = await axios.get(props.statusUrl)
+        applyProgress(data)
+        if (data.done || data.error) {
+            stopPolling()
+            return
+        }
+    } catch (error) {
+        // A failed poll is not fatal; try again on the next tick.
+    }
+    if (polling) pollHandle = setTimeout(pollStatus, POLL_INTERVAL)
+}
 
 const dragEnter = (e) => {
+    e.preventDefault()
     dragging.value = true;
 }
 const dragLeave = (e) => {
@@ -62,46 +106,61 @@ const dragLeave = (e) => {
 
 const drop = (e) => {
     dragging.value = false;
+    e.preventDefault()
+    const file = e.dataTransfer?.files?.[0]
+    if (file) uploadFile(file)
 }
 
 
 const onFileChange = async (e) => {
-    const file = e.target.files[0]
+    const file = e.target.files?.[0]
+    if (file) await uploadFile(file)
+}
+
+const uploadFile = async (file) => {
+    stopPolling()
+    errorMessage.value = ''
+    pastLines.value = []
+    status.value = ''
+    done.value = false
+    processingStarted.value = false
+    uploadProgress.value = 0
+    messageProgress.value = null
+
     const formData = new FormData()
     formData.append('file', file)
-    formData.append('upload_id', uploadId)
+    formData.append('upload_id', props.uploadId)
 
-    // Fortschritt hören
-    window.Echo.channel('upload.' + uploadId)
-        .listen('.progress', (e) => {
-            if (e.message.includes("\n")) {
-                pastLines.value.push(e.message)
-                status.value = ''
-                if (e.message.includes("FERTIG")) {
-                    done.value = true
-                    messageProgress.value = null
-                }
-            } else {
-                status.value = e.message
-                const match = e.message.match(/(\d{1,3})%/)
-                if (match) {
-                    messageProgress.value = parseInt(match[1], 10)
-                } else {
-                    messageProgress.value = null
-                }
+    uploading.value = true
+    polling = true
+    pollStatus()
+
+    try {
+        await axios.post(props.uploadUrl, formData, {
+            onUploadProgress: (progressEvent) => {
+                const total = progressEvent.total || file.size
+                uploadProgress.value = Math.min(100, Math.round((progressEvent.loaded * 100) / total))
             }
         })
-
-    console.log('Echo geladen', window.Echo);
-
-    // Upload starten
-    uploading.value = true;
-    await axios.post('/upload', formData, {
-        onUploadProgress: (progressEvent) => {
-            uploadProgress.value = Math.round((progressEvent.loaded * 100) / progressEvent.total)
+        uploadProgress.value = 100
+        // Pick up the last messages in case the final poll was just before
+        // the import finished.
+        try {
+            const {data} = await axios.get(props.statusUrl)
+            applyProgress(data)
+        } catch (error) {
+            // The response itself is authoritative; ignore a failed poll.
         }
-    })
+    } catch (error) {
+        if (!errorMessage.value) {
+            errorMessage.value = error.response?.data?.message || 'Der Upload ist fehlgeschlagen. Bitte lade die Seite neu und versuche es erneut.'
+        }
+    } finally {
+        stopPolling()
+    }
 }
+
+onUnmounted(stopPolling)
 </script>
 
 <style scoped>
@@ -131,6 +190,11 @@ const onFileChange = async (e) => {
     text-align: center;
     border: solid 1px rgb(206, 212, 218);
     background-color: #e9ecef;
+}
+
+.upload-error {
+    color: #b91c1c;
+    font-weight: bold;
 }
 
 .drop-target.dragging {

@@ -3,10 +3,10 @@
 
 namespace App\Jobs;
 
-use App\Events\UploadProgress;
 use App\Models\Keyword;
 use App\Models\OldSignature;
 use App\Models\Signature;
+use App\Services\UploadProgressStore;
 use Carbon\Carbon;
 use Closure;
 use Illuminate\Bus\Queueable;
@@ -83,7 +83,7 @@ class ProcessUploadedFile implements ShouldQueue
     }
 
     protected function line($message) {
-        broadcast(new UploadProgress($this->uploadId, $message));
+        UploadProgressStore::append($this->uploadId, $message);
     }
 
 
@@ -105,6 +105,19 @@ class ProcessUploadedFile implements ShouldQueue
      */
     public function handle()
     {
+        try {
+            $this->import();
+        } catch (\Throwable $exception) {
+            UploadProgressStore::fail($this->uploadId, $exception->getMessage());
+            throw $exception;
+        }
+    }
+
+    /**
+     * @return void
+     */
+    protected function import()
+    {
 
         Log::debug('Neuer Aktenplan hochgeladen, Verarbeitung beginnt...');
         $this->line('Upload #'.$this->uploadId." erfolgreich hochgeladen.\n");
@@ -115,7 +128,9 @@ class ProcessUploadedFile implements ShouldQueue
         $this->line(count($this->folders)." Ordner aus der SharePoint-Struktur gelesen.\n");
 
         if (!file_exists($this->path)) {
-            $this->line('FEHLER: Datendatei "'.$this->path.'" nicht gefunden-');
+            $message = 'Datendatei "'.$this->path.'" nicht gefunden.';
+            $this->line('FEHLER: '.$message);
+            UploadProgressStore::fail($this->uploadId, $message);
             return;
         }
 
@@ -223,6 +238,7 @@ class ProcessUploadedFile implements ShouldQueue
         $this->line(Keyword::count().' Stichworte importiert.');
 
         $this->line('FERTIG: Import abgeschlossen in  '.abs(Carbon::now()->diffInSeconds($start))." Sekunden.\n");
+        UploadProgressStore::finish($this->uploadId);
 
         Log::debug('Neuer Aktenplan hochgeladen, Verarbeitung abgeschlossen.');
 

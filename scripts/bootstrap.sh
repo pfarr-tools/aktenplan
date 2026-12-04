@@ -30,5 +30,5 @@ fi
 compose up -d
 compose exec -T app php artisan migrate --force
 
-printf '\nAktenplan is ready:\n  Web:      http://localhost:%s\n  Mailpit:  http://localhost:%s\n  Vite HMR: http://localhost:%s\n\nRun ./aktenplan help for available commands.\n' \
-  "$(env_value APP_PORT 8080)" "$(env_value FORWARD_MAILPIT_PORT 8025)" "$(env_value VITE_PORT 5173)"
+printf '\nAktenplan is ready:\n  Web:      http://localhost:%s\n  Vite HMR: http://localhost:%s\n\nRun ./aktenplan help for available commands.\n' \
+  "$(env_value APP_PORT 8080)" "$(env_value VITE_PORT 5173)"

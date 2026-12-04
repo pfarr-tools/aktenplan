@@ -72,7 +72,7 @@ Route::get('/datei/{signature:sign?}', function(\App\Models\Signature $signature
 })->name('filename.wizard');
 
 Route::get('/upload', [UploadController::class, 'show'])->name('upload.show');
-Route::post('/upload', [UploadController::class, 'store'])->name('upload.store');
+Route::post('/upload', [UploadController::class, 'store'])->middleware('signed')->name('upload.store');
 
 Route::name('api.')->prefix('api')->group(function() {
     Route::get('/query/{query}', [SignatureController::class, 'query'])->name('query');

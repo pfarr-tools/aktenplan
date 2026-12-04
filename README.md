@@ -9,8 +9,9 @@ Die dazu benötigten Daten werden von der Seite der Landeskirche übernommen.
 ## Entwicklung mit Docker
 
 Voraussetzungen sind Docker Engine und Docker Compose. Die lokale Umgebung
-verwendet PHP-FPM, MariaDB, Caddy, Vite, Soketi für Upload-Fortschritt,
-Mailpit sowie einen Queue-Worker und den Laravel-Scheduler.
+verwendet PHP-FPM, MariaDB, Caddy, Vite, einen Queue-Worker und den
+Laravel-Scheduler. Der Upload-Fortschritt wird über einen kleinen
+Status-Endpunkt abgefragt und benötigt keinen Websocket-Dienst.
 
     git clone https://github.com/pfarr-tools/aktenplan.git
     cd aktenplan
@@ -18,8 +19,7 @@ Mailpit sowie einen Queue-Worker und den Laravel-Scheduler.
 
 Der Bootstrap legt `.env` an, falls die Datei fehlt, baut die Images, startet
 die Dienste, erzeugt einen Anwendungsschlüssel und führt die Migrationen aus.
-Die Anwendung ist danach unter <http://localhost:8080> erreichbar. Mailpit
-steht unter <http://localhost:8025> bereit.
+Die Anwendung ist danach unter <http://localhost:8080> erreichbar.
 
 Wichtige Befehle:
 
@@ -34,9 +34,8 @@ Wichtige Befehle:
 | `./aktenplan npm <Befehl>` | npm im Node-Container ausführen |
 | `./aktenplan test` | Tests mit SQLite im Speicher ausführen |
 
-`APP_PORT`, `VITE_PORT`, `VITE_HOST`, `FORWARD_DB_PORT`,
-`FORWARD_WEBSOCKET_PORT` und `FORWARD_MAILPIT_PORT` können in `.env` angepasst
-werden.
+`APP_PORT`, `VITE_PORT`, `VITE_HOST` und `FORWARD_DB_PORT` können in `.env`
+angepasst werden.
 
 ## Produktion mit Docker
 

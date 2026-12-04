@@ -40,6 +40,8 @@ RUN apt-get update \
         zip \
     && rm -rf /var/lib/apt/lists/*
 
+COPY docker/app/php.ini /usr/local/etc/php/conf.d/zz-aktenplan.ini
+
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 RUN groupmod -o -g "${GID}" www-data \
