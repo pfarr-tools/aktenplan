@@ -48,28 +48,36 @@ Route::get('/', function () {
  * Alle Endpoints werden aus derselben Datenbasis erzeugt und mit
  * Revalidierungs-Headers ausgeliefert (siehe CachePublicResponses).
  */
-Route::middleware('cache.public')->withoutMiddleware([
+Route::middleware([
+    'cache.public',
+    'throttle:'.config('aktenplan.rate_limits.public_per_minute', 120).',1',
+])->withoutMiddleware([
     \Illuminate\Session\Middleware\StartSession::class,
     \Illuminate\View\Middleware\ShareErrorsFromSession::class,
     \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
 ])->group(function () {
-    Route::get('/az', [AktenplanController::class, 'index'])->name('az.index');
-    Route::get('/az/{sign}/subtree.md', [AktenplanController::class, 'subtreeMarkdown'])
-        ->where('sign', '[^/]*?')->name('signature.subtree');
+    // Full-plan exports and the index are the most expensive representations.
+    Route::middleware('throttle:'.config('aktenplan.rate_limits.heavy_per_minute', 60).',1')
+        ->group(function () {
+            Route::get('/az', [AktenplanController::class, 'index'])->name('az.index');
+            Route::get('/az/{sign}/subtree.md', [AktenplanController::class, 'subtreeMarkdown'])
+                ->where('sign', '[^/]*?')->name('signature.subtree');
+            Route::get('/sitemap.xml', [AktenplanController::class, 'sitemap'])->name('sitemap');
+            Route::get('/aktenplan.md', [AktenplanController::class, 'fullMarkdown'])->name('aktenplan.markdown');
+            Route::get('/llms-full.txt', [AktenplanController::class, 'llmsFull'])->name('llms-full.txt');
+        });
+
     Route::get('/az/{sign}.md', [AktenplanController::class, 'signatureMarkdown'])
         ->where('sign', '[^/]*?')->name('signature.markdown');
     Route::get('/az/{sign}.json', [AktenplanController::class, 'signatureJson'])
         ->where('sign', '[^/]*?')->name('signature.json');
 
-    Route::get('/sitemap.xml', [AktenplanController::class, 'sitemap'])->name('sitemap');
     Route::get('/robots.txt', [AktenplanController::class, 'robots'])->name('robots');
 
     Route::get('/search.json', [AktenplanController::class, 'searchJson'])->name('search.json');
     Route::get('/search', [AktenplanController::class, 'search'])->name('search');
 
-    Route::get('/aktenplan.md', [AktenplanController::class, 'fullMarkdown'])->name('aktenplan.markdown');
     Route::get('/llms.txt', [AktenplanController::class, 'llms'])->name('llms.txt');
-    Route::get('/llms-full.txt', [AktenplanController::class, 'llmsFull'])->name('llms-full.txt');
 
     Route::get('/az/{signature:sign}', [SignatureController::class, 'show'])->name('signature.show');
 });

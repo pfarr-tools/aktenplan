@@ -310,6 +310,19 @@ class AktenplanTest extends TestCase
         $response->assertSeeText('Quelle');
     }
 
+    public function test_search_is_rate_limited_with_a_generous_limit(): void
+    {
+        $limit = (int) config('aktenplan.rate_limits.public_per_minute');
+
+        for ($i = 0; $i < $limit; $i++) {
+            $this->getJson('/search.json?q=Haushaltsplan')->assertOk();
+        }
+
+        $response = $this->getJson('/search.json?q=Haushaltsplan');
+        $response->assertStatus(429);
+        $response->assertHeader('X-RateLimit-Limit', (string) $limit);
+    }
+
     public function test_public_responses_support_conditional_requests(): void
     {
         $response = $this->get('/az/1.2.3');

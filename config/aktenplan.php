@@ -29,4 +29,13 @@ return [
         'max_limit' => 100,
         'max_query_length' => 200,
     ],
+
+    /*
+     * Generous per-IP limits: high enough for legitimate crawlers, low enough
+     * to stop abusive repeated export requests (issue #1, sections 2.4 and 7).
+     */
+    'rate_limits' => [
+        'public_per_minute' => 120,
+        'heavy_per_minute' => 60,
+    ],
 ];
